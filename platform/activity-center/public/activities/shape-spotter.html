@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ev-kids">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Humanoid Spotter Detective 🔍✨ | EduVision</title>
+    <title>Humanoid Spotter Detective | EduVision</title>
     <link rel="stylesheet" href="/css/style.css">
     <style>
         .detective-panel {
@@ -147,15 +147,19 @@
             font-size: 0.9rem;
         }
     </style>
+    <!-- EduVision system UI -->
+    <link rel="stylesheet" href="/ev/ev-components.css">
+    <link rel="stylesheet" href="/ev/ev-system.css">
+    <script src="/ev/ev-system.js"></script>
 </head>
 <body>
     <header class="game-navbar">
-        <a href="/index.html" class="nav-brand"><span>🔍</span> Humanoid Spotter Detective</a>
+        <a href="/index.html" class="nav-brand">Humanoid Spotter Detective</a>
         <div class="nav-controls">
-            <div class="score-badge">⭐ Score: <span id="scoreVal">0</span></div>
-            <div class="streak-badge">🔥 Streak: <span id="streakVal">0</span></div>
+            <div class="score-badge">Score: <span id="scoreVal">0</span></div>
+            <div class="streak-badge">Streak: <span id="streakVal">0</span></div>
             <div class="stars-badge">Round: <span id="roundVal">1/8</span></div>
-            <a id="navExitBtn" href="/index.html" class="btn btn-secondary">Exit Activity 🏠</a>
+            <a id="navExitBtn" href="/index.html" class="btn btn-secondary">Exit Activity</a>
         </div>
     </header>
 
@@ -167,14 +171,14 @@
                     <img id="targetImg" class="target-preview-img" src="/characters/rahim/animations/idel.gif" alt="Target Character">
                 </div>
                 <div class="target-info">
-                    <div style="font-size:0.85rem; font-weight:700; color:#cbd5e1; text-transform:uppercase; letter-spacing:1px;">Mystery Mission</div>
+                    <div style="font-size:0.85rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Mystery Mission</div>
                     <h2>Spot <span id="targetName">Rahim the Explorer</span>!</h2>
                     <p id="targetHint">Look for Rahim in the scattered group of friends!</p>
                 </div>
             </div>
 
             <div style="text-align:right;">
-                <div style="font-size:0.85rem; color:#94a3b8;">Find & tap the target friend</div>
+                <div style="font-size:0.85rem; color:var(--text-muted);">Find & tap the target friend</div>
                 <div style="font-weight:800; color:#38bdf8; font-size:1.1rem;" id="feedbackMsg">Carefully inspect the drawings!</div>
             </div>
         </div>
@@ -263,7 +267,7 @@
                 streak++;
                 document.getElementById('scoreVal').innerText = score;
                 document.getElementById('streakVal').innerText = streak;
-                document.getElementById('feedbackMsg').innerText = `✨ You found ${currentTarget.name}! Happy Jump!`;
+                document.getElementById('feedbackMsg').innerText = `You found ${currentTarget.name}! Happy Jump!`;
                 document.getElementById('feedbackMsg').style.color = '#4ade80';
 
                 setTimeout(() => {
@@ -310,7 +314,7 @@
                     score: score,
                     timeSeconds: 45,
                     stars: 3,
-                    customMessage: 'Master Detective! You spotted every single friend and made them celebrate! 🌟'
+                    customMessage: 'Master Detective! You spotted every single friend and made them celebrate!'
                 });
             }
         }

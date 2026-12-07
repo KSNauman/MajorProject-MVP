@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ev-kids">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Number Train Builder 🔢 | EduVision</title>
+    <title>Number Train Builder | EduVision</title>
     <link rel="stylesheet" href="/css/style.css">
     <style>
         .train-track {
@@ -89,14 +89,18 @@
             margin-bottom: 20px;
         }
     </style>
+    <!-- EduVision system UI -->
+    <link rel="stylesheet" href="/ev/ev-components.css">
+    <link rel="stylesheet" href="/ev/ev-system.css">
+    <script src="/ev/ev-system.js"></script>
 </head>
 <body>
     <header class="game-navbar">
-        <a href="/index.html" class="nav-brand"><span>🔢</span> Number Train Builder</a>
+        <a href="/index.html" class="nav-brand">Number Train Builder</a>
         <div class="nav-controls">
-            <div class="score-badge">⭐ Score: <span id="scoreVal">0</span></div>
-            <div class="stars-badge">🎯 Progress: <span id="progressVal">0/10</span></div>
-            <a id="navExitBtn" href="/index.html" class="btn btn-secondary">Exit Activity 🏠</a>
+            <div class="score-badge">Score: <span id="scoreVal">0</span></div>
+            <div class="stars-badge">Progress: <span id="progressVal">0/10</span></div>
+            <a id="navExitBtn" href="/index.html" class="btn btn-secondary">Exit Activity</a>
         </div>
     </header>
 
@@ -105,23 +109,23 @@
             <div>
                 <label style="font-weight:700; margin-right:8px;">Challenge Mode:</label>
                 <select id="modeSelect" class="btn btn-secondary" style="padding:6px 14px;">
-                    <option value="1-10">Numbers 1 to 10 🎈</option>
-                    <option value="11-20">Numbers 11 to 20 🚀</option>
-                    <option value="skip-2">Skip Count by 2s (2, 4, 6...20) ⚡</option>
-                    <option value="skip-5">Skip Count by 5s (5, 10...50) 🌟</option>
+                    <option value="1-10">Numbers 1 to 10</option>
+                    <option value="11-20">Numbers 11 to 20</option>
+                    <option value="skip-2">Skip Count by 2s (2, 4, 6...20)</option>
+                    <option value="skip-5">Skip Count by 5s (5, 10...50)</option>
                 </select>
             </div>
             <div>
-                <button id="scatterBtn" class="btn btn-warning">Shuffle 🎲</button>
-                <button id="resetBtn" class="btn btn-danger">Reset 🔄</button>
+                <button id="scatterBtn" class="btn btn-warning">Shuffle</button>
+                <button id="resetBtn" class="btn btn-danger">Reset</button>
             </div>
         </div>
 
         <div class="play-board">
-            <h3 style="margin-bottom: 12px; color:#334155;">🚂 Build the Number Sequence in Ascending Order:</h3>
+            <h3 style="margin-bottom: 12px; color:var(--text-main);">Build the Number Sequence in Ascending Order:</h3>
             <div class="train-track" id="trainTrack"></div>
 
-            <h3 style="margin-bottom: 12px; color:#334155;">📦 Number Blocks (Drag or Click to Place):</h3>
+            <h3 style="margin-bottom: 12px; color:var(--text-main);">Number Blocks (Drag or Click to Place):</h3>
             <div class="tile-tray" id="tileTray"></div>
         </div>
     </main>
@@ -171,8 +175,7 @@
             engineEl.style.cssText = 'display:flex; flex-direction:column; align-items:center; min-width:90px; flex-shrink:0;';
             engineEl.innerHTML = `
                 <img src="/characters/rahim/animations/wave.gif" style="width:60px; height:60px; object-fit:contain;" alt="Conductor Rahim">
-                <span style="font-size:1.8rem;">🚂</span>
-            `;
+                            `;
             track.appendChild(engineEl);
 
             numbers.forEach((num, idx) => {
@@ -267,7 +270,7 @@
             eduvisionClient.showCelebration({
                 score,
                 stars,
-                title: 'Math Master on the Rails! 🚂⭐',
+                title: 'Math Master on the Rails!',
                 message: `You successfully assembled all ${numbers.length} numbers in order!`,
                 details: { totalNumbers: numbers.length, mistakes, accuracy, stars },
                 onRestart: initGame

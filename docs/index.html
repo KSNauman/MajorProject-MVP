@@ -17,20 +17,19 @@
 </script>
 <style>
 :root{
-  --bg:#FFFFFF; --fg:#0A0A0A; --fg-2:#5C5C5C; --fg-3:#9A9A9A; --line:#E6E6E6; --soft:#F4F4F4; --card:#FFFFFF;
+  --bg:#F6F3EC; --fg:#0A0A0A; --fg-2:#55524C; --fg-3:#8E8A82; --line:#DDD8CE; --soft:#EFEBE2; --card:#FFFFFF;
+  --sheet:rgba(255,253,248,.72); --night:0;
   --ease:cubic-bezier(.16,1,.3,1);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#0B0B0B;--fg:#F4F4F4;--fg-2:#A3A3A3;--fg-3:#6B6B6B;--line:#232323;--soft:#151515;--card:#121212;color-scheme:dark}
+  :root:not([data-theme="light"]){--bg:#09080F;--fg:#F4F4F4;--fg-2:#A9A7B4;--fg-3:#706E7C;--line:#2A2836;--soft:#15141D;--card:#121119;--sheet:rgba(14,12,24,.66);--night:1;color-scheme:dark}
 }
-:root[data-theme="dark"]{--bg:#0B0B0B;--fg:#F4F4F4;--fg-2:#A3A3A3;--fg-3:#6B6B6B;--line:#232323;--soft:#151515;--card:#121212;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#09080F;--fg:#F4F4F4;--fg-2:#A9A7B4;--fg-3:#706E7C;--line:#2A2836;--soft:#15141D;--card:#121119;--sheet:rgba(14,12,24,.66);--night:1;color-scheme:dark}
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s,color .5s}
+html{-webkit-text-size-adjust:100%;background:var(--bg);transition:background .5s}
+body{margin:0;background:transparent;color:var(--fg);font:15px/1.75 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s,color .5s}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -41,6 +40,46 @@ h1,h2,h3,h4{margin:0;font-weight:700;line-height:1;letter-spacing:-.045em}
 .h2{font-size:clamp(30px,3.4vw,46px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
 .muted{color:var(--fg-2)}
 .mono{font-feature-settings:"tnum"}
+
+/* fixed background: one artwork, a day and a night render. Only the content scrolls. */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg i{position:absolute;inset:0;background:center/cover no-repeat;transition:opacity .8s var(--ease)}
+.bg .day{background-image:url(assets/img/bg-day.webp)}
+.bg .night{background-image:url(assets/img/bg-night.webp);opacity:var(--night)}
+
+/* snowflakes (same technique as lexuxcr.com: CSSnowflakes, MIT) */
+.snowflake{position:fixed;top:-10%;z-index:95;color:#fff;font:1em Arial,sans-serif;text-shadow:0 0 5px rgba(0,0,0,.3);pointer-events:none;user-select:none;animation:snow-shake 3s ease-in-out infinite}
+.snowflake .inner{animation:snow-fall 10s linear infinite}
+@keyframes snow-fall{0%{transform:translateY(0)}100%{transform:translateY(110vh)}}
+@keyframes snow-shake{0%,100%{transform:translateX(0)}50%{transform:translateX(80px)}}
+:root:not([data-theme="dark"]) .snowflake{text-shadow:0 0 4px rgba(40,30,80,.55),0 0 1px rgba(40,30,80,.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .snowflake{text-shadow:0 0 5px rgba(0,0,0,.3)}}
+.snowflake:nth-of-type(1){left:1%;animation-delay:0s}.snowflake:nth-of-type(1) .inner{animation-delay:0s}
+.snowflake:nth-of-type(2){left:10%;animation-delay:1s}.snowflake:nth-of-type(2) .inner{animation-delay:1s}
+.snowflake:nth-of-type(3){left:20%;animation-delay:.5s}.snowflake:nth-of-type(3) .inner{animation-delay:6s}
+.snowflake:nth-of-type(4){left:30%;animation-delay:2s}.snowflake:nth-of-type(4) .inner{animation-delay:4s}
+.snowflake:nth-of-type(5){left:40%;animation-delay:2s}.snowflake:nth-of-type(5) .inner{animation-delay:2s}
+.snowflake:nth-of-type(6){left:50%;animation-delay:3s}.snowflake:nth-of-type(6) .inner{animation-delay:8s}
+.snowflake:nth-of-type(7){left:60%;animation-delay:2s}.snowflake:nth-of-type(7) .inner{animation-delay:6s}
+.snowflake:nth-of-type(8){left:70%;animation-delay:1s}.snowflake:nth-of-type(8) .inner{animation-delay:2.5s}
+.snowflake:nth-of-type(9){left:80%;animation-delay:0s}.snowflake:nth-of-type(9) .inner{animation-delay:1s}
+.snowflake:nth-of-type(10){left:90%;animation-delay:1.5s}.snowflake:nth-of-type(10) .inner{animation-delay:3s}
+.snowflake:nth-of-type(11){left:25%;animation-delay:0s}.snowflake:nth-of-type(11) .inner{animation-delay:2s}
+.snowflake:nth-of-type(12){left:65%;animation-delay:2.5s}.snowflake:nth-of-type(12) .inner{animation-delay:4s}
+
+/* nothing on the page can be selected, copied or dragged out */
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+img,video,a{-webkit-user-drag:none;user-drag:none}
+
+/* smooth scroll (GSAP ScrollSmoother): sticky can't live inside the moving layer, so it is pinned by JS instead */
+html.smooth .vpin{position:relative}
+
+/* snow on/off */
+.snowflakes{transition:opacity .6s}
+html.snow-off .snowflakes{opacity:0}
+html.snow-off .snowflake,html.snow-off .snowflake .inner{animation-play-state:paused}
+#snow .slash{opacity:0;transition:opacity .3s}
+html.snow-off #snow .slash{opacity:1}
 
 /* custom cursor */
 .cursor{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:100px;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:999;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),opacity .2s;display:grid;place-items:center;will-change:transform;opacity:0}
@@ -188,6 +227,11 @@ body.menu-open .logo svg{filter:invert(1)}
 .curve p{margin:0;color:var(--fg-2);font-size:14px}
 .curve p b{color:var(--fg);font-weight:600}
 
+/* overlap sheet: slides up over the pinned section before it (Alien-style) */
+.sheet{position:relative;z-index:2;margin:0 12px;border-radius:40px;background:var(--sheet);border:1px solid var(--line);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:0 -40px 80px -40px rgba(0,0,0,.35)}
+#play > *{transform-origin:50% 100%}
+.slide-x{will-change:transform}
+
 /* faq */
 .faq{padding:120px 0 140px}
 .faq-group{margin-top:64px}
@@ -263,12 +307,8 @@ body.menu-open .logo svg{filter:invert(1)}
 @media (max-width:560px){.name{padding:18px 14px}.pop{width:170px}}
 .foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--fg-3);font-size:12.5px}
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .line > span,.fade{transform:none!important;opacity:1!important}
-  .vsec{height:auto;padding:80px 0}.vpin{position:static;height:auto}.vbox{width:min(1180px,calc(100% - 64px))!important;max-height:none!important}
-}
 @media (max-width:900px){
+  .sheet{margin:0 6px;border-radius:28px}
   .w{width:calc(100% - 32px)}
   .hdr{inset:16px 16px auto}
   .play,.curve{grid-template-columns:1fr;gap:36px}
@@ -293,6 +333,10 @@ body.menu-open .logo svg{filter:invert(1)}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i class="day"></i><i class="night"></i></div>
+<div class="snowflakes" aria-hidden="true">
+  <div class="snowflake"><div class="inner">·</div></div><div class="snowflake"><div class="inner">❅</div></div><div class="snowflake"><div class="inner">·</div></div><div class="snowflake"><div class="inner">❅</div></div><div class="snowflake"><div class="inner">·</div></div><div class="snowflake"><div class="inner">❅</div></div><div class="snowflake"><div class="inner">·</div></div><div class="snowflake"><div class="inner">❅</div></div><div class="snowflake"><div class="inner">·</div></div><div class="snowflake"><div class="inner">❅</div></div><div class="snowflake"><div class="inner">·</div></div><div class="snowflake"><div class="inner">❅</div></div>
+</div>
 <div class="cursor" aria-hidden="true"><span>Play</span></div>
 
 <header class="hdr">
@@ -302,6 +346,7 @@ body.menu-open .logo svg{filter:invert(1)}
   <nav class="icons" aria-label="Quick links">
     <span class="views" id="views" hidden aria-live="polite" title="Total page views"><i aria-hidden="true"></i><span class="views-n">0</span><span class="views-word">&nbsp;views</span></span>
     <button class="ib" id="theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    <button class="ib" id="snow" aria-label="Turn snow off" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"/><path class="slash" d="M4 4l16 16"/></svg></button>
     <a class="ib" href="#film" data-to="#film" aria-label="Watch the story"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></a>
     <a class="ib" href="https://github.com/KSNauman/MajorProject-MVP" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
     <button class="ib" id="menu-btn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M8 12h12M4 17h16"/></svg></button>
@@ -318,11 +363,12 @@ body.menu-open .logo svg{filter:invert(1)}
   <small>EduVision · Major Project 2026</small>
 </div>
 
+<div id="smooth-wrapper"><div id="smooth-content">
 <main id="top">
 
 <!-- HERO -->
 <section class="hero">
-  <h1 class="giant in"><span class="line"><span>EduVision</span></span></h1>
+  <h1 class="giant in" data-speed="0.7"><span class="line"><span>EduVision</span></span></h1>
   <p class="fade">EduVision is a classroom platform that finds the figure in a child's paper drawing, gives it a skeleton and brings it to life in stories and learning games. All the AI runs on the school's own computer: no generative AI, no API keys.</p>
   <div class="btns fade">
     <a class="btn btn-o" href="#film" data-to="#film">Watch</a>
@@ -361,21 +407,21 @@ body.menu-open .logo svg{filter:invert(1)}
 <!-- HOW -->
 <section id="how" class="w how">
   <div class="how-head">
-    <h2 class="giant"><span class="line"><span>Working</span></span></h2>
+    <h2 class="giant slide-x" data-dir="1"><span class="line"><span>Working</span></span></h2>
     <p class="muted fade">From paper to motion in five steps. Nothing is generated: the moving character is the child's own drawing, bent by a skeleton.</p>
   </div>
   <ol class="steps">
-    <li class="fade"><div class="th"><img src="assets/img/pipeline-source_image.webp" alt="" loading="lazy"></div><h3><small>01</small>Upload</h3><p>A teacher or child takes a photo of the paper drawing and uploads it in Story Studio.</p><span class="tag">Story Studio</span></li>
-    <li class="fade"><div class="th"><img src="assets/img/pipeline-joint_overlay.webp" alt="" loading="lazy"></div><h3><small>02</small>Find the joints</h3><p>Our own YOLOv8n-pose model, trained on children's drawings, finds the figure and 17 body keypoints in 13.7 ms on a laptop GPU.</p><span class="tag">best.pt · 3.3 M parameters</span></li>
-    <li class="fade"><div class="th ink"><img src="assets/img/pipeline-mask.webp" alt="" loading="lazy"></div><h3><small>03</small>Cut it out</h3><p>A hybrid mask combines rembg's U²-Net with adaptive pen-line detection, so thin pencil strokes are kept.</p><span class="tag">rembg + OpenCV</span></li>
-    <li class="fade"><div class="th"><img src="assets/img/pipeline-texture.webp" alt="" loading="lazy"></div><h3><small>04</small>Check &amp; rig</h3><p>In the Fixer, a teacher can drag joints, erase marks or draw a missing limb. A triangle mesh is then pinned to the skeleton.</p><span class="tag">Fixer · Delaunay mesh</span></li>
-    <li class="fade"><div class="th"><img src="assets/img/rahim-wave.webp" alt="" loading="lazy"></div><h3><small>05</small>Animate</h3><p>Motion-capture data moves the skeleton, and ARAP deformation bends the drawing naturally, reusing one factorisation for every frame.</p><span class="tag">AnimatedDrawings · ARAP</span></li>
+    <li class="fade"><div data-lag="0.05" class="th"><img src="assets/img/pipeline-source_image.webp" alt="" loading="lazy"></div><h3><small>01</small>Upload</h3><p>A teacher or child takes a photo of the paper drawing and uploads it in Story Studio.</p><span class="tag">Story Studio</span></li>
+    <li class="fade"><div data-lag="0.15" class="th"><img src="assets/img/pipeline-joint_overlay.webp" alt="" loading="lazy"></div><h3><small>02</small>Find the joints</h3><p>Our own YOLOv8n-pose model, trained on children's drawings, finds the figure and 17 body keypoints in 13.7 ms on a laptop GPU.</p><span class="tag">best.pt · 3.3 M parameters</span></li>
+    <li class="fade"><div data-lag="0.25" class="th ink"><img src="assets/img/pipeline-mask.webp" alt="" loading="lazy"></div><h3><small>03</small>Cut it out</h3><p>A hybrid mask combines rembg's U²-Net with adaptive pen-line detection, so thin pencil strokes are kept.</p><span class="tag">rembg + OpenCV</span></li>
+    <li class="fade"><div data-lag="0.35" class="th"><img src="assets/img/pipeline-texture.webp" alt="" loading="lazy"></div><h3><small>04</small>Check &amp; rig</h3><p>In the Fixer, a teacher can drag joints, erase marks or draw a missing limb. A triangle mesh is then pinned to the skeleton.</p><span class="tag">Fixer · Delaunay mesh</span></li>
+    <li class="fade"><div data-lag="0.45" class="th"><img src="assets/img/rahim-wave.webp" alt="" loading="lazy"></div><h3><small>05</small>Animate</h3><p>Motion-capture data moves the skeleton, and ARAP deformation bends the drawing naturally, reusing one factorisation for every frame.</p><span class="tag">AnimatedDrawings · ARAP</span></li>
   </ol>
 </section>
 
 <!-- FILM -->
 <section class="w film-head" id="film">
-  <h2 class="giant"><span class="line"><span>Story</span></span></h2>
+  <h2 class="giant slide-x" data-dir="-1"><span class="line"><span>Story</span></span></h2>
   <p class="muted fade"><b>Rahim's Family</b>: Rahim loves to read and looks for someone to read to, but his sister is asleep and the grown-ups are busy, so he reads to himself. Six children's drawings act out nine scenes, each synced to a recorded narration, and EduVision builds the whole video in about 15 seconds. Press play to watch.</p>
 </section>
 <section class="vsec" aria-label="Story video">
@@ -406,8 +452,8 @@ body.menu-open .logo svg{filter:invert(1)}
 </section>
 
 <!-- RESULTS -->
-<section id="results" class="w results">
-  <h2 class="giant" style="text-align:center"><span class="line"><span>Proof</span></span></h2>
+<section id="results" class="results sheet"><div class="w">
+  <h2 class="giant slide-x" data-dir="1" style="text-align:center"><span class="line"><span>Proof</span></span></h2>
   <p class="muted fade" style="max-width:520px;margin:28px auto 0;text-align:center">Every number comes from the trained model file or from a benchmark script in the repository that anyone can run again. RTX 2050 laptop, 27 November 2026.</p>
   <div class="nums">
     <div class="num fade"><b class="mono">0.946</b><span>Pose mAP50</span><small>mAP50-95 0.747, box mAP50 0.961, on the validation split</small></div>
@@ -421,7 +467,7 @@ body.menu-open .logo svg{filter:invert(1)}
     <div class="im fade"><img src="assets/img/training-curves.webp" alt="Validation mAP and loss curves over 96 epochs" loading="lazy"></div>
     <p class="fade"><b>Training history,</b> read directly from <code>best.pt</code>: 96 epochs on Google Colab. <br><br><b>Honest note.</b> These accuracy scores are on the validation split. A separate test set of real classroom drawings is the next step, and every limitation is written down in the documentation.</p>
   </div>
-</section>
+</div></section>
 
 <!-- FAQ -->
 <section id="faq" class="w faq">
@@ -434,7 +480,7 @@ body.menu-open .logo svg{filter:invert(1)}
 
 <!-- DOCS -->
 <section id="docs" class="docs">
-  <div class="w"><h2 class="giant"><span class="line"><span>Docs</span></span></h2></div>
+  <div class="w"><h2 class="giant slide-x" data-dir="-1"><span class="line"><span>Docs</span></span></h2></div>
   <div class="track" id="doc-track" data-loop="1"></div>
 </section>
 
@@ -460,21 +506,27 @@ body.menu-open .logo svg{filter:invert(1)}
       </ul>
       <p class="team-note">Ballari Institute of Technology and Management, Ballari</p>
     </section>
-    <div class="pop" id="pop" aria-hidden="true">
-      <img src="assets/team/shariff.webp" alt="" loading="lazy">
-      <img src="assets/team/nauman.webp" alt="" loading="lazy">
-      <img src="assets/team/varshita.webp" alt="" loading="lazy">
-      <img src="assets/team/ravikiran.webp" alt="" loading="lazy">
-    </div>
     <div class="foot-bot"><span>Major Project 2026<span class="views-foot" hidden> · <span class="views-n">0</span> views</span></span><span>Built with Ultralytics YOLOv8 (AGPL-3.0) and Meta AnimatedDrawings (MIT)</span></div>
   </div>
 </footer>
+</div></div>
 
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<!-- fixed layers live outside the smooth-scroll content so transforms can't move them -->
+<div class="pop" id="pop" aria-hidden="true">
+  <img src="assets/team/shariff.webp" alt="" loading="lazy">
+  <img src="assets/team/nauman.webp" alt="" loading="lazy">
+  <img src="assets/team/varshita.webp" alt="" loading="lazy">
+  <img src="assets/team/ravikiran.webp" alt="" loading="lazy">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
 <script>
 (function(){
   var REPO='https://github.com/KSNauman/MajorProject-MVP/blob/main/';
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Motion is the point of this page, so it runs even when the OS asks for less (as on the reference sites).
+  var reduce=false;
   var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 
@@ -637,8 +689,17 @@ body.menu-open .logo svg{filter:invert(1)}
     var b=e.target.closest('.qa-btn'); if(!b) return;
     var q=b.parentNode, open=!q.classList.contains('open');
     q.classList.toggle('open',open); b.setAttribute('aria-expanded',open);
-    setTimeout(function(){lenis&&lenis.resize&&lenis.resize()},650);
+    setTimeout(function(){window.ScrollTrigger&&ScrollTrigger.refresh()},650);
   });
+
+  /* ---------- snow on / off (remembered) ---------- */
+  (function(){
+    var b=$('#snow'), root=document.documentElement;
+    function set(on){ root.classList.toggle('snow-off',!on); b.setAttribute('aria-pressed',String(on)); b.setAttribute('aria-label',on?'Turn snow off':'Turn snow on'); }
+    var on=true; try{on=localStorage.getItem('ev-snow')!=='off'}catch(e){}
+    set(on);
+    b.addEventListener('click',function(){ on=root.classList.contains('snow-off'); set(on); try{localStorage.setItem('ev-snow',on?'on':'off')}catch(e){} });
+  })();
 
   /* ---------- theme ---------- */
   $('#theme').addEventListener('click',function(){
@@ -647,19 +708,49 @@ body.menu-open .logo svg{filter:invert(1)}
     try{localStorage.setItem('ev-theme',next)}catch(e){}
   });
 
-  /* ---------- smooth scroll ---------- */
-  var lenis=null;
-  if(!reduce && window.Lenis){ lenis=new Lenis({lerp:.085,wheelMultiplier:.9,smoothWheel:true}); }
-  function goTo(sel){var t=$(sel); if(!t) return; if(lenis) lenis.scrollTo(t,{offset:sel==='#top'?0:-20,duration:1.6}); else t.scrollIntoView({behavior:reduce?'auto':'smooth'})}
+  /* ---------- smooth scroll: GSAP ScrollSmoother, same settings as lexuxcr.com ---------- */
+  var smoother=null, hasGsap=!!(window.gsap && window.ScrollTrigger);
+  if(hasGsap){
+    gsap.registerPlugin(ScrollTrigger);
+    if(window.ScrollSmoother && fine){
+      gsap.registerPlugin(ScrollSmoother);
+      document.documentElement.classList.add('smooth');
+      smoother=ScrollSmoother.create({wrapper:'#smooth-wrapper',content:'#smooth-content',smooth:2,effects:true,smoothTouch:false,ignoreMobileResize:true});
+    }
+
+    /* the story video grows while its section is held on screen */
+    if(smoother) ScrollTrigger.create({trigger:'.vsec',start:'top top',end:'bottom bottom',pin:'.vpin',pinSpacing:false});
+
+    /* Alien-style overlap: "Rig once" holds still and shrinks back while the Proof sheet slides up over it */
+    var playEl=$('#play'), sheet=$('#results');
+    ScrollTrigger.create({trigger:playEl,start:'bottom bottom',endTrigger:sheet,end:'top top',pin:true,pinSpacing:false});
+    gsap.to(playEl.children,{scale:.9,opacity:.25,ease:'none',scrollTrigger:{trigger:sheet,start:'top bottom',end:'top top',scrub:true}});
+
+    /* giant headings slide sideways with the scroll */
+    $$('.slide-x').forEach(function(h){
+      var d=+h.dataset.dir||1;
+      gsap.fromTo(h,{xPercent:14*d},{xPercent:-6*d,ease:'none',scrollTrigger:{trigger:h,start:'top bottom',end:'bottom top',scrub:true}});
+    });
+
+    /* cards slide up into place in a stagger as they arrive */
+    var slideIn='.rows .marquee, .docs .marquee, .nums .num, .faq .qa, .curve > *';
+    $$(slideIn).forEach(function(el){el.classList.remove('fade')}); // GSAP owns these, not the CSS fade
+    gsap.set(slideIn,{y:90,opacity:0});
+    ScrollTrigger.batch(slideIn,{
+      start:'top 92%',once:true,
+      onEnter:function(els){gsap.to(els,{y:0,opacity:1,duration:1.1,ease:'expo.out',stagger:.08,overwrite:true})}
+    });
+  }
+  function goTo(sel){var t=$(sel); if(!t) return; if(smoother) smoother.scrollTo(t,true,sel==='#top'?'top top':'top 20px'); else t.scrollIntoView({behavior:'smooth'})}
   $$('[data-to]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault(); closeMenu(); goTo(a.getAttribute('data-to'))})});
 
   /* ---------- menu ---------- */
   var menu=$('#menu'), mb=$('#menu-btn');
-  function closeMenu(){menu.classList.remove('open');document.body.classList.remove('menu-open');mb.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true');lenis&&lenis.start()}
+  function closeMenu(){menu.classList.remove('open');document.body.classList.remove('menu-open');mb.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true');smoother&&smoother.paused(false)}
   mb.addEventListener('click',function(){
     var open=!menu.classList.contains('open');
     if(!open) return closeMenu();
-    menu.classList.add('open');document.body.classList.add('menu-open');mb.setAttribute('aria-expanded','true');menu.setAttribute('aria-hidden','false');lenis&&lenis.stop();
+    menu.classList.add('open');document.body.classList.add('menu-open');mb.setAttribute('aria-expanded','true');menu.setAttribute('aria-hidden','false');smoother&&smoother.paused(true);
   });
   addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
 
@@ -722,8 +813,13 @@ body.menu-open .logo svg{filter:invert(1)}
     }
     if(fine && moved){cx+=(mx-cx)*.25; cy+=(my-cy)*.25; cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)'; cursorState()}
   }
-  function raf(t){ if(lenis) lenis.raf(t); frame(); runLoops(t); runPop(); requestAnimationFrame(raf); }
+  function raf(t){ frame(); runLoops(t); runPop(); requestAnimationFrame(raf); }
   requestAnimationFrame(raf);
+
+  /* ---------- no copying, no dragging things off the page ---------- */
+  ['copy','cut','selectstart','dragstart'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault()})});
+  document.addEventListener('contextmenu',function(e){ if(e.target.closest('img,video,.pic,.th,.stage,.vbox,.pop')) e.preventDefault() });
+  addEventListener('load',function(){window.ScrollTrigger&&ScrollTrigger.refresh()});
 })();
 </script>
 </body>

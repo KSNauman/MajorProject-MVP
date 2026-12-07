@@ -1,61 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ev-kids">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Story Studio - EduVision</title>
     <link rel="stylesheet" href="/css/style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- EduVision system UI -->
+    <link rel="stylesheet" href="/ev/ev-components.css">
+    <link rel="stylesheet" href="/ev/ev-system.css">
+    <script src="/ev/ev-system.js"></script>
 </head>
 <body>
-    <header class="portal-header">
+    <header class="portal-header ev-bar">
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
             <a href="http://localhost:5173" class="nav-brand">
-                <span>✨</span> EduVision
+                EduVision
             </a>
             <span class="badge badge-purple">Story Studio</span>
         </div>
         <div class="nav-controls">
-            <span id="portal-session-indicator" class="badge badge-blue" style="display: none;">🎒 Active Activity</span>
+            <span id="portal-session-indicator" class="badge badge-blue" style="display: none;">Active Activity</span>
             <a id="btn-return-portal" href="http://localhost:5173" class="btn btn-secondary btn-sm">
-                ← Back to Portal 🎒
+                ← Back to Portal
             </a>
         </div>
     </header>
 
-    <main class="dashboard-container" style="max-width: 900px; margin: 24px auto; padding: 0 20px;">
+    <main class="dashboard-container ev-page">
         <div id="integration-banner" class="alert-banner alert-info" style="display: none; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <div style="display: flex; align-items: center; gap: 8px;">
                 <i class="fa-solid fa-link"></i>
                 <span>Linked to EduVision Classroom</span>
                 <span id="assignment-context" style="display: none; font-size: 0.85em; opacity: 0.8;"></span>
             </div>
-            <a id="banner-return-link" href="http://localhost:5173" class="btn btn-secondary btn-sm" style="background: white;">
-                Back to Portal 🎒
+            <a id="banner-return-link" href="http://localhost:5173" class="btn btn-secondary btn-sm">
+                Back to Portal
             </a>
         </div>
 
-        <section class="welcome-hero" style="margin-bottom: 24px;">
-            <div class="welcome-hero-avatar">📖</div>
-            <div>
-                <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin: 0;">Story Studio</h2>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin: 4px 0 0 0;">Turn character drawings into animated story videos.</p>
-            </div>
+        <!-- Alien-style headline -->
+        <section class="ev-hero">
+            <p class="section-title">Story studio</p>
+            <h1 class="title-main" aria-label="Turn drawings into stories that move.">Turn drawings into
+                <span class="ev-pill purple" style="--w:3.4em" aria-hidden="true"><span class="ev-pill-track"><span>stories</span><span>films</span><span>scenes</span><span>stories</span><span>films</span><span>scenes</span></span></span>
+                that move.</h1>
+            <p class="subtitle-main">Cast the family from children's drawings and EduVision builds the whole narrated video.</p>
         </section>
 
-        <div class="cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-            <a href="/story.html" class="activity-card" style="text-align: center; padding: 32px 24px;">
-                <div style="font-size: 2.8rem; margin-bottom: 12px;">✨</div>
-                <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">Make a Story</h3>
-                <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Cast characters & build an animated video</p>
-                <button class="btn btn-primary" style="width: 100%;">Create Story ▶️</button>
+        <!-- Prince4fff corner cards -->
+        <div class="ev-studio-grid">
+            <a href="/story.html" class="activity-card ev-cc1 ev-act">
+                <div class="ev-act-media has-scene"><span class="ev-scene-box" data-ev-scene="story-studio"></span></div>
+                <div class="activity-card-category">Make a story</div>
+                <h3 class="activity-card-title">Rahim's Family</h3>
+                <p class="activity-card-desc">Cast six characters from drawings and build a nine-scene animated video.</p>
+                <span class="btn btn-primary ev-act-play">Create story <span class="ev-arrow" aria-hidden="true">↗</span></span>
+                <div class="ev-cc-corner" aria-hidden="true"><div class="ev-cc-arrow">→</div></div>
             </a>
-
-            <a href="/fixer.html" class="activity-card" style="text-align: center; padding: 32px 24px;">
-                <div style="font-size: 2.8rem; margin-bottom: 12px;">🎨</div>
-                <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">Fix Drawing</h3>
-                <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Adjust masks and test character movement</p>
-                <button class="btn btn-secondary" style="width: 100%;">Open Fixer 🔧</button>
+            <a href="/fixer.html" class="activity-card ev-cc1 ev-act">
+                <div class="ev-act-media has-scene"><span class="ev-scene-box" data-ev-scene="fixer"></span></div>
+                <div class="activity-card-category">Fix a drawing</div>
+                <h3 class="activity-card-title">Drawing Fixer</h3>
+                <p class="activity-card-desc">Adjust the mask and joints, then test how the character moves.</p>
+                <span class="btn btn-secondary ev-act-play">Open fixer <span class="ev-arrow" aria-hidden="true">↗</span></span>
+                <div class="ev-cc-corner" aria-hidden="true"><div class="ev-cc-arrow">→</div></div>
             </a>
         </div>
     </main>

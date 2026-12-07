@@ -299,6 +299,43 @@ router.get('/classes', async (req, res, next) => {
     } catch(err) { next(err); }
 });
 
+// 9b. List teachers (for assigning a teacher to a new class)
+router.get('/teachers', async (req, res, next) => {
+    try {
+        const teachers = await prisma.user.findMany({
+            where: { role: 'TEACHER' },
+            select: { id: true, username: true, displayName: true },
+            orderBy: { displayName: 'asc' }
+        });
+        res.json(teachers);
+    } catch(err) { next(err); }
+});
+
+// 9c. Create Class (optionally with a teacher). The admin is not added as a member.
+router.post('/classes', async (req, res, next) => {
+    try {
+        const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+        const { teacherId } = req.body;
+        if (!name) return res.status(400).json({ error: 'Class name is required' });
+
+        if (teacherId) {
+            const teacher = await prisma.user.findUnique({ where: { id: teacherId }, select: { role: true } });
+            if (!teacher || teacher.role !== 'TEACHER') {
+                return res.status(400).json({ error: 'Selected teacher was not found' });
+            }
+        }
+
+        const newClass = await prisma.$transaction(async (tx) => {
+            const created = await tx.class.create({ data: { name } });
+            if (teacherId) {
+                await tx.classMembership.create({ data: { userId: teacherId, classId: created.id, role: 'TEACHER' } });
+            }
+            return created;
+        });
+        res.status(201).json(newClass);
+    } catch(err) { next(err); }
+});
+
 // 10. Delete Class (Admin full cascade)
 router.delete('/classes/:id', async (req, res, next) => {
     try {

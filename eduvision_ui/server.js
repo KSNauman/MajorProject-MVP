@@ -75,6 +75,8 @@ app.get('/api/jobs/:id', (req, res) => {
     res.json(job);
 });
 
+// EduVision system UI (shared by every app)
+app.use('/ev', express.static(path.join(__dirname, '../platform/shared-ui')));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
@@ -122,7 +124,7 @@ function startTorchServe() {
         const text = data.toString();
         tsOutput += text;
         if(text.includes('Model server started')) {
-            console.log("✅ TorchServe is online and ready.");
+            console.log("TorchServe is online and ready.");
         }
     });
 
@@ -132,9 +134,9 @@ function startTorchServe() {
 
     torchserveProcess.on('close', (code) => {
         if (code === 1 && tsOutput.includes("TorchServe is already running")) {
-            console.log("✅ TorchServe is already running in the background.");
+            console.log("TorchServe is already running in the background.");
         } else if (code !== 0) {
-            console.log(`⚠️ TorchServe process exited with code ${code}. If pose estimation fails, try restarting it manually.`);
+            console.log(`TorchServe process exited with code ${code}. If pose estimation fails, try restarting it manually.`);
         }
     });
     });

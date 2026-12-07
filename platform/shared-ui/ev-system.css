@@ -1,0 +1,709 @@
+/* =====================================================================
+   EduVision system UI — shared by the Portal, Activity Center (+6 games),
+   and both Story Studios. Load AFTER each app's own stylesheet.
+
+   References
+   - Background: fixed, never scrolls; one artwork rendered as a day and a
+     night image (img/bg-day.webp, img/bg-night.webp) — not a colour invert.
+   - Lexux (lexuxcr.com): smooth scroll + the small CSS snowflakes.
+   - Alien (thealien.design): Space Grotesk, huge tight headings, pill
+     buttons whose label rolls up on hover, headline pills with scrolling
+     ✦ words, "● LABEL" section markers, content that slides into place.
+   - EduVision showcase (ksnauman.github.io/MajorProject-MVP): the dot
+     cursor, and hovers that fill a control with the ink colour.
+   Every rule is scoped under html.ev so it outranks the apps' own CSS.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap');
+
+/* ---------- tokens ---------- */
+html.ev{
+  --ev-bg:#F6F3EC; --ev-fg:#111111; --ev-fg2:#55524C; --ev-fg3:#8E8A82; --ev-line:#DDD8CE;
+  --ev-glass:rgba(255,253,248,.74); --ev-solid:#FFFFFF; --ev-soft:rgba(17,17,17,.05);
+  --ev-purple:#804CE4; --ev-lime:#E4F241; --ev-red:#E5484D; --ev-green:#2E9E62; --ev-blue:#3C6FF0; --ev-amber:#C98316;
+  --ev-night:0; --ev-ease:cubic-bezier(.16,1,.3,1);
+  --ev-font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+
+  /* the apps' own token names, re-pointed at the system */
+  --bg-color:var(--ev-bg); --bg-main:var(--ev-bg); --bg-card:var(--ev-glass);
+  --surface:var(--ev-glass); --surface-subtle:var(--ev-soft); --surface-muted:var(--ev-soft); --hover:var(--ev-soft);
+  --text-main:var(--ev-fg); --text-muted:var(--ev-fg2); --text-light:var(--ev-fg3);
+  --border:var(--ev-line); --border-subtle:var(--ev-line);
+  --color-primary:var(--ev-purple); --color-primary-hover:var(--ev-fg); --primary:var(--ev-purple); --primary-hover:var(--ev-fg);
+  --color-primary-light:rgba(128,76,228,.12); --primary-light:rgba(128,76,228,.12); --color-primary-border:rgba(128,76,228,.4);
+  --color-purple:var(--ev-purple); --color-purple-hover:var(--ev-fg); --color-purple-light:rgba(128,76,228,.12);
+  --color-sky-blue:rgba(60,111,240,.10); --color-mint:rgba(46,158,98,.12); --color-lavender:rgba(128,76,228,.12); --color-sunshine:rgba(228,242,65,.45);
+  --color-success:var(--ev-green); --success:var(--ev-green); --color-success-bg:rgba(46,158,98,.12); --color-success-border:rgba(46,158,98,.4); --color-success-hover:var(--ev-fg);
+  --color-error:var(--ev-red); --danger:var(--ev-red); --color-error-bg:rgba(229,72,77,.12); --color-error-border:rgba(229,72,77,.4); --color-error-hover:var(--ev-fg);
+  --color-warning:var(--ev-amber); --accent:var(--ev-amber); --color-warning-bg:rgba(201,131,22,.12); --color-warning-border:rgba(201,131,22,.4); --color-warning-hover:var(--ev-fg);
+  --btn-primary-bg:var(--ev-fg); --btn-primary-hover:var(--ev-bg); --btn-primary-text:var(--ev-bg); --btn-primary-border:var(--ev-fg);
+  --btn-secondary-bg:transparent; --btn-secondary-hover:var(--ev-fg); --btn-secondary-text:var(--ev-fg); --btn-secondary-border:var(--ev-line);
+  --btn-success-bg:var(--ev-lime); --btn-success-hover:var(--ev-fg); --btn-success-text:#111111; --btn-success-border:var(--ev-lime);
+  --btn-fun-bg:var(--ev-purple); --btn-fun-hover:var(--ev-fg); --btn-fun-text:#FFFFFF; --btn-fun-border:var(--ev-purple);
+  --btn-danger-bg:var(--ev-red); --btn-danger-hover:transparent; --btn-danger-text:#FFFFFF; --btn-danger-border:var(--ev-red);
+  --btn-ghost-danger-text:var(--ev-fg2); --btn-ghost-danger-hover-text:var(--ev-red); --btn-ghost-danger-hover-bg:transparent; --btn-ghost-danger-hover-border:var(--ev-red);
+  --radius-btn:999px; --radius-pill:999px; --radius-card:24px; --radius-lg:24px; --radius-md:16px; --radius-sm:12px;
+  --shadow-xs:none; --shadow-sm:none; --shadow-md:0 18px 40px -24px rgba(0,0,0,.35); --shadow-lg:0 30px 60px -30px rgba(0,0,0,.45); --shadow-hover:0 18px 40px -24px rgba(0,0,0,.35);
+}
+html.ev[data-theme="dark"]{
+  --ev-bg:#09080F; --ev-fg:#F4F4F4; --ev-fg2:#A9A7B4; --ev-fg3:#706E7C; --ev-line:#2E2B3B;
+  --ev-glass:rgba(18,16,30,.68); --ev-solid:#15131F; --ev-soft:rgba(255,255,255,.06);
+  --ev-red:#F0646A; --ev-green:#45C987; --ev-blue:#7C9CFF; --ev-amber:#F0B44C;
+  --ev-night:1; color-scheme:dark;
+}
+
+/* ---------- base ---------- */
+html.ev{background:var(--ev-bg);transition:background-color .5s}
+html.ev body,html.ev body.playground-bg{background:transparent!important;color:var(--ev-fg);font-family:var(--ev-font);-webkit-font-smoothing:antialiased}
+html.ev :is(button,input,select,textarea){font-family:inherit}
+html.ev ::selection{background:transparent}
+
+/* fixed background — only the content moves over it */
+.ev-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ev-bg i{position:absolute;inset:0;background:center/cover no-repeat;transition:opacity .8s var(--ev-ease)}
+.ev-bg .ev-day{background-image:url(img/bg-day.webp)}
+.ev-bg .ev-night{background-image:url(img/bg-night.webp);opacity:var(--ev-night)}
+
+/* snowflakes — same technique and timings as lexuxcr.com (CSSnowflakes, MIT) */
+.ev-snowflake{position:fixed;top:-10%;z-index:95;color:#fff;font:1em Arial,sans-serif;text-shadow:0 0 5px rgba(0,0,0,.3);pointer-events:none;user-select:none;animation:ev-snow-shake 3s ease-in-out infinite}
+.ev-snowflake .ev-inner{display:block;animation:ev-snow-fall 10s linear infinite}
+html.ev:not([data-theme="dark"]) .ev-snowflake{text-shadow:0 0 4px rgba(40,30,80,.55),0 0 1px rgba(40,30,80,.6)}
+@keyframes ev-snow-fall{0%{transform:translateY(0)}100%{transform:translateY(110vh)}}
+@keyframes ev-snow-shake{0%,100%{transform:translateX(0)}50%{transform:translateX(80px)}}
+.ev-snowflake:nth-of-type(1){left:1%;animation-delay:0s}.ev-snowflake:nth-of-type(1) .ev-inner{animation-delay:0s}
+.ev-snowflake:nth-of-type(2){left:10%;animation-delay:1s}.ev-snowflake:nth-of-type(2) .ev-inner{animation-delay:1s}
+.ev-snowflake:nth-of-type(3){left:20%;animation-delay:.5s}.ev-snowflake:nth-of-type(3) .ev-inner{animation-delay:6s}
+.ev-snowflake:nth-of-type(4){left:30%;animation-delay:2s}.ev-snowflake:nth-of-type(4) .ev-inner{animation-delay:4s}
+.ev-snowflake:nth-of-type(5){left:40%;animation-delay:2s}.ev-snowflake:nth-of-type(5) .ev-inner{animation-delay:2s}
+.ev-snowflake:nth-of-type(6){left:50%;animation-delay:3s}.ev-snowflake:nth-of-type(6) .ev-inner{animation-delay:8s}
+.ev-snowflake:nth-of-type(7){left:60%;animation-delay:2s}.ev-snowflake:nth-of-type(7) .ev-inner{animation-delay:6s}
+.ev-snowflake:nth-of-type(8){left:70%;animation-delay:1s}.ev-snowflake:nth-of-type(8) .ev-inner{animation-delay:2.5s}
+.ev-snowflake:nth-of-type(9){left:80%;animation-delay:0s}.ev-snowflake:nth-of-type(9) .ev-inner{animation-delay:1s}
+.ev-snowflake:nth-of-type(10){left:90%;animation-delay:1.5s}.ev-snowflake:nth-of-type(10) .ev-inner{animation-delay:3s}
+.ev-snowflake:nth-of-type(11){left:25%;animation-delay:0s}.ev-snowflake:nth-of-type(11) .ev-inner{animation-delay:2s}
+.ev-snowflake:nth-of-type(12){left:65%;animation-delay:2.5s}.ev-snowflake:nth-of-type(12) .ev-inner{animation-delay:4s}
+
+/* cursor — the EduVision showcase's dot (white + difference blend) */
+.ev-cursor{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:100px;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:2147483000;transition:width .3s var(--ev-ease),height .3s var(--ev-ease),margin .3s var(--ev-ease),opacity .2s;display:grid;place-items:center;will-change:transform;opacity:0}
+.ev-cursor.on{opacity:1}
+.ev-cursor span{font:600 10px/1 var(--ev-font);letter-spacing:.08em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .2s;white-space:nowrap}
+.ev-cursor.is-link{width:30px;height:30px;margin:-15px 0 0 -15px}
+.ev-cursor.is-media{width:72px;height:72px;margin:-36px 0 0 -36px}
+.ev-cursor.is-media span{opacity:1}
+.ev-cursor.is-draw{width:10px;height:10px;margin:-5px 0 0 -5px}
+@media (hover:hover) and (pointer:fine){html.ev.has-cursor,html.ev.has-cursor *{cursor:none!important}}
+@media (hover:none),(pointer:coarse){.ev-cursor{display:none}}
+
+/* nothing can be selected, copied or dragged out (inputs still work) */
+html.ev body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html.ev :is(input,textarea,[contenteditable="true"]){user-select:text;-webkit-user-select:text}
+html.ev :is(img,video,a,canvas):not([draggable="true"]){-webkit-user-drag:none}
+
+/* Day / Night dock — zanina-yassine iOS switch (ev-components.css) */
+
+/* ---------- typography (Alien) ---------- */
+html.ev :is(h1,h2,h3,h4,.title-main,.page-title,.modal-title,.activity-card-title,.entry-name){font-family:var(--ev-font);color:var(--ev-fg);letter-spacing:-.045em;line-height:1.04;font-weight:500}
+html.ev .title-main{font-size:clamp(52px,8.4vw,112px)!important;letter-spacing:-.06em;line-height:.95;margin-bottom:.15em}
+html.ev .page-title{font-size:clamp(34px,4.6vw,60px);letter-spacing:-.05em}
+html.ev :is(.subtitle-main,.activity-hero p,.modal-subtitle){color:var(--ev-fg2);font-weight:400}
+html.ev .section-title{display:flex;align-items:center;gap:10px;font:600 12px/1 var(--ev-font)!important;letter-spacing:.14em!important;text-transform:uppercase;color:var(--ev-fg)!important;padding:0 0 12px!important;margin-bottom:18px!important;border:0!important;border-bottom:1px solid var(--ev-line)!important}
+html.ev .section-title::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+html.ev a:not(.btn):not([class*="ev-"]){color:inherit}
+html.ev .text-link{color:var(--ev-fg);text-decoration:underline;text-underline-offset:3px}
+
+/* Alien headline pill with words sliding through it */
+.ev-pill{display:inline-flex;vertical-align:middle;overflow:hidden;border-radius:999px;width:var(--w,3.6em);height:1.05em;margin:0 .08em;position:relative;top:-.04em;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ev-pill.purple{background:var(--ev-purple);color:#fff}
+.ev-pill.lime{background:var(--ev-lime);color:#111}
+.ev-pill-track{display:flex;align-items:center;flex:none;white-space:nowrap;animation:ev-pill-run var(--t,9s) linear infinite}
+.ev-pill-track > span{display:inline-flex;align-items:center;gap:.18em;padding-right:.3em;font-size:.82em;letter-spacing:-.04em}
+.ev-pill-track > span::before{content:"✦";font-size:.6em}
+@keyframes ev-pill-run{to{transform:translateX(-50%)}}
+
+/* ---------- buttons: Alien pill + roll, showcase fill-on-hover ---------- */
+html.ev :is(.btn,.btn-fun,.btn-massive,.btn-large,.btn-draw,.btn-fix,.filter-chip,.tab-button,.btn-ghost-danger,.btn-danger-outline,.btn-warning){
+  font-family:var(--ev-font);font-weight:500;letter-spacing:-.01em;border-radius:999px;box-shadow:none;transform:none;
+  transition:background-color .3s,color .3s,border-color .3s,transform .4s var(--ev-ease)}
+html.ev :is(.btn,.btn-fun,.btn-massive,.btn-large,.btn-draw,.btn-fix,.filter-chip,.tab-button):hover:not(:disabled){transform:none;box-shadow:none}
+html.ev .btn:active:not(:disabled){transform:scale(.97)}
+html.ev .btn.btn-primary:not(:disabled){background:var(--ev-fg);color:var(--ev-bg);border-color:var(--ev-fg)}
+html.ev .btn.btn-primary:hover:not(:disabled){background:var(--ev-bg);color:var(--ev-fg);border-color:var(--ev-fg)}
+html.ev :is(.btn.btn-secondary,.btn-draw,.btn-fix,.filter-chip,.tab-button,.btn-danger-outline):not(:disabled){background:transparent;color:var(--ev-fg);border:1px solid var(--ev-line)}
+html.ev :is(.btn.btn-secondary,.btn-draw,.btn-fix,.filter-chip,.tab-button):hover:not(:disabled){background:var(--ev-fg);color:var(--ev-bg);border-color:var(--ev-fg)}
+html.ev :is(.filter-chip,.tab-button):is(.active,[aria-pressed="true"],[aria-selected="true"]){background:var(--ev-fg)!important;color:var(--ev-bg)!important;border-color:var(--ev-fg)!important}
+html.ev :is(.btn.btn-success,.btn-success):not(:disabled){background:var(--ev-lime);color:#111;border-color:var(--ev-lime)}
+html.ev :is(.btn.btn-success,.btn-success):hover:not(:disabled){background:var(--ev-fg);color:var(--ev-bg);border-color:var(--ev-fg)}
+html.ev :is(.btn-fun,.btn-massive,.btn-large,.btn.btn-warning):not(:disabled){background:var(--ev-purple);color:#fff;border:1px solid var(--ev-purple)}
+html.ev :is(.btn-fun,.btn-massive,.btn-large,.btn.btn-warning):hover:not(:disabled){background:var(--ev-fg);color:var(--ev-bg);border-color:var(--ev-fg)}
+html.ev .btn.btn-danger:not(:disabled){background:var(--ev-red);color:#fff;border-color:var(--ev-red)}
+html.ev .btn.btn-danger:hover:not(:disabled),html.ev .btn-danger-outline:hover:not(:disabled){background:transparent;color:var(--ev-red);border-color:var(--ev-red)}
+html.ev .btn-ghost-danger{background:transparent;color:var(--ev-fg2);border:1px solid var(--ev-line)}
+html.ev .btn-ghost-danger:hover:not(:disabled){background:var(--ev-red);color:#fff;border-color:var(--ev-red)}
+html.ev :is(.btn,.btn-fun):disabled{opacity:.45}
+/* round icon buttons fill with ink on hover, exactly like the showcase's .ib */
+html.ev :is(.tool-btn,.clear-btn,.btn-icon-danger,.btn-icon-warning){border-radius:999px;transition:background-color .3s,color .3s,border-color .3s}
+html.ev :is(.tool-btn,.clear-btn):hover{background:var(--ev-fg)!important;color:var(--ev-bg)!important;border-color:var(--ev-fg)!important}
+html.ev .tool-btn.active{background:var(--ev-purple)!important;color:#fff!important;border-color:var(--ev-purple)!important}
+
+/* label roll (Alien): two stacked copies of the label slide up together */
+/* the second copy is drawn from data-t, so scripts reading textContent still see the label once */
+.ev-roll{display:inline-flex;flex-direction:column;overflow:hidden;height:1.3em;line-height:1.3em;vertical-align:middle}
+.ev-roll > span,.ev-roll::after{display:block;white-space:nowrap;transition:transform .55s var(--ev-ease)}
+.ev-roll::after{content:attr(data-t)}
+:is(a,button,label,[role="button"]):hover .ev-roll > span,
+:is(a,button,label,[role="button"]):hover .ev-roll::after{transform:translateY(-100%)}
+.ev-arrow{display:inline-block;transition:transform .45s var(--ev-ease)}
+:is(a,button):hover .ev-arrow{transform:rotate(45deg)}
+
+/* ---------- surfaces: glass cards over the fixed background ---------- */
+html.ev :is(.panel,.entry-card,.activity-card,.stat-card,.character-card,.welcome-hero,.avatar-card,.class-button,.score-card,.score-item,.list-group,.table-wrapper,.video-container,.alert-banner,.activity-hero,.play-board,.game-header,.fixer-toolbar,.brush-props,.log-container,.char-info,.studio-panel){
+  background:var(--ev-glass)!important;border:1px solid var(--ev-line)!important;border-radius:24px;box-shadow:none!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);color:var(--ev-fg)}
+html.ev :is(.entry-card,.activity-card,.character-card,.stat-card){transition:border-color .4s,transform .6s var(--ev-ease),background-color .4s}
+html.ev :is(.entry-card,.activity-card,.character-card,.stat-card):hover{border-color:var(--ev-fg)!important;transform:translateY(-4px)}
+html.ev :is(.entry-card,.activity-card,.character-card) img{transition:transform 1s var(--ev-ease)}
+html.ev :is(.entry-card,.activity-card,.character-card):hover img{transform:scale(1.05)}
+/* simple tiles invert completely on hover, like the showcase doc cards */
+html.ev :is(.class-button,.avatar-card){transition:background-color .4s,color .4s,border-color .4s}
+html.ev :is(.class-button,.avatar-card):hover,html.ev .avatar-card.selected{background:var(--ev-fg)!important;color:var(--ev-bg)!important;border-color:var(--ev-fg)!important}
+html.ev :is(.class-button,.avatar-card):hover *,html.ev .avatar-card.selected *{color:inherit!important}
+html.ev .activity-card.completed{border-color:var(--ev-green)!important}
+
+/* headers: Alien-style floating bars */
+html.ev :is(.portal-header,.game-navbar,.fixer-navbar){background:var(--ev-glass)!important;border:1px solid var(--ev-line)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--ev-fg)}
+html.ev :is(.portal-header,.game-navbar,.fixer-navbar) :is(h1,h2,.nav-brand,.nav-brand span){color:var(--ev-fg)!important;letter-spacing:-.03em}
+html.ev :is(.score-badge,.stars-badge,.user-badge){background:transparent!important;border:1px solid var(--ev-line)!important;color:var(--ev-fg)!important;border-radius:999px}
+
+/* modals */
+html.ev .eduvision-overlay{background:rgba(9,8,15,.55)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.ev :is(.eduvision-modal,.celebrate-modal,.retry-modal,.loading-overlay > div,.modal,.modal-content){background:var(--ev-solid)!important;color:var(--ev-fg)!important;border:1px solid var(--ev-line)!important;border-radius:28px!important;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)!important}
+html.ev .loading-overlay{background:color-mix(in srgb,var(--ev-bg) 80%,transparent)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* forms */
+html.ev :is(.input-field,input[type="text"],input[type="password"],input[type="number"],input[type="search"],input[type="email"],select,textarea):not(.ev-switch-input):not([class*="ev-dl"]){
+  background:var(--ev-soft);color:var(--ev-fg);border:1px solid var(--ev-line);border-radius:14px;transition:border-color .3s,background-color .3s}
+html.ev :is(.input-field,input,select,textarea):focus{border-color:var(--ev-purple)!important;outline:none;box-shadow:0 0 0 3px rgba(128,76,228,.18)!important}
+html.ev select option{background:var(--ev-solid);color:var(--ev-fg)}
+html.ev ::placeholder{color:var(--ev-fg3)}
+html.ev label{color:inherit}
+
+/* tables */
+html.ev .data-table th{background:transparent!important;color:var(--ev-fg2)!important;font:600 11px/1 var(--ev-font);letter-spacing:.12em;text-transform:uppercase;border-color:var(--ev-line)!important}
+html.ev .data-table td{border-color:var(--ev-line)!important;color:var(--ev-fg)}
+html.ev .data-table tr:hover td{background:var(--ev-soft)!important}
+html.ev .list-item{border-color:var(--ev-line)!important}
+
+/* badges & alerts — outlined pills that read in both themes */
+html.ev :is(.badge,.status-badge){background:transparent!important;border:1px solid currentColor;border-radius:999px;font-family:var(--ev-font);font-weight:500;letter-spacing:.02em}
+html.ev .badge-blue{color:var(--ev-blue)!important} html.ev .badge-purple{color:var(--ev-purple)!important}
+html.ev[data-theme="dark"] .badge-purple{color:#B89BFF!important}
+html.ev :is(.badge-green,.status-ready){color:var(--ev-green)!important} html.ev :is(.badge-amber,.status-wait){color:var(--ev-amber)!important}
+html.ev :is(.badge-red,.status-error){color:var(--ev-red)!important} html.ev .badge-gray{color:var(--ev-fg2)!important}
+html.ev .alert-danger,html.ev .alert-error{background:var(--color-error-bg)!important;color:var(--ev-red)!important;border:1px solid var(--color-error-border)!important;border-radius:16px}
+html.ev .alert-success{background:var(--color-success-bg)!important;color:var(--ev-green)!important;border:1px solid var(--color-success-border)!important;border-radius:16px}
+html.ev .alert-info{color:var(--ev-fg)!important}
+html.ev .toast{background:var(--ev-fg)!important;color:var(--ev-bg)!important;border-radius:999px!important}
+html.ev .toast.error{background:var(--ev-red)!important;color:#fff!important}
+
+/* ---------- Alien entrance motion ---------- */
+@keyframes ev-rise{from{clip-path:inset(0 0 100% 0);transform:translateY(.45em)}to{clip-path:inset(0 0 -20% 0);transform:none}}
+@keyframes ev-up{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes ev-side{from{opacity:0;transform:translateX(var(--from,-60px))}to{opacity:1;transform:none}}
+html.ev .ev-rise{animation:ev-rise 1.15s var(--ev-ease) both;animation-delay:var(--d,0s)}
+html.ev .ev-up{animation:ev-up 1.05s var(--ev-ease) both;animation-delay:var(--d,0s)}
+html.ev .ev-side{animation:ev-side 1.05s var(--ev-ease) both;animation-delay:var(--d,0s)}
+
+/* ---------- component placements (adaptations of ev-components.css) ---------- */
+/* Nawsome skeleton: themed + full width in dashboards */
+html.ev .ev-skel{width:100%;max-width:420px;margin:24px auto;border-radius:20px;background:var(--ev-soft);border-color:var(--ev-line)}
+html.ev .ev-skel .ev-skel-wrap > div{background:var(--ev-line)}
+/* Prince4fff corner card on entry/activity cards */
+html.ev .ev-cc1{max-width:none;margin:0;border-radius:24px;padding:28px 24px;z-index:0}
+html.ev .ev-cc1:before{background:var(--ev-purple)}
+html.ev .ev-cc1 .ev-cc-corner{background:var(--ev-purple);border-radius:0 24px 0 32px}
+html.ev .ev-cc1:hover :is(h2,h3,p,span,div,.activity-card-title){color:#fff!important}
+html.ev .ev-cc1:hover .btn{background:#fff!important;color:#111!important;border-color:#fff!important}
+/* neerajbaniwal shine text inside the Play for Fun pill */
+html.ev .ev-shine{position:static;transform:none;padding:0;font-family:var(--ev-font);font-size:inherit;background:linear-gradient(to right,#cfcfcf 0,#fff 10%,#b9b9b9 20%);-webkit-background-clip:text;background-clip:text}
+/* HetPatel69 list used for tabs/filters */
+html.ev .ev-list{width:auto;flex-direction:row;flex-wrap:wrap;gap:4px;padding:6px;border-radius:999px;background:var(--ev-glass);border:1px solid var(--ev-line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html.ev .tabs-wrapper.ev-list{display:flex;width:fit-content;max-width:100%;margin:0 auto 24px;border-bottom:1px solid var(--ev-line)}
+html.ev .ev-list .ev-list-item{color:var(--ev-fg);border-radius:999px;padding:10px 16px;font:500 14px/1 var(--ev-font);align-items:center}
+html.ev .ev-list .ev-list-item:is(:hover,:focus){background:var(--ev-fg);color:var(--ev-bg)}
+html.ev .ev-list .ev-list-item:is(.active,[aria-pressed="true"],[aria-selected="true"]){background:var(--ev-fg);color:var(--ev-bg)}
+html.ev .ev-list .ev-list-item::before{left:8px;top:auto;bottom:4px;width:calc(100% - 16px);height:3px;background:var(--ev-purple)}
+html.ev .ev-list .ev-list-item:is(.active,[aria-pressed="true"],[aria-selected="true"])::before{opacity:1}
+/* bociKond form */
+html.ev .ev-form{max-width:380px;margin:0 auto;--clr:var(--ev-purple);--bg-dark:var(--ev-fg);--bg-light:var(--ev-bg);--clr-alpha:var(--ev-soft)}
+html.ev .ev-form input:is([type="text"],[type="password"],[type="email"]){border-radius:.5rem;padding:1rem .75rem;width:100%;border:none!important;background-color:var(--clr-alpha);outline:2px solid var(--ev-line);color:var(--ev-fg)}
+html.ev .ev-form input:is([type="text"],[type="password"],[type="email"]):focus{outline:2px solid var(--clr);box-shadow:none!important}
+html.ev .ev-form .ev-form-submit{justify-content:center;font-size:1rem}
+/* adamgiebl underline sits under bociKond fields */
+html.ev .ev-form .ev-input-wrap{width:100%}
+html.ev .ev-form .ev-input-border-alt{border-radius:3px}
+/* andrew-manzyk checkbox */
+html.ev .ev-check{--checkbox-color:var(--ev-fg);--checkbox-size:1.1rem;align-self:flex-start;font-weight:500}
+html.ev .ev-check .ev-check-mark span{font-size:.95rem}
+/* dovatgabriel tooltip around Fixer tools */
+html.ev .ev-tip{background:transparent;color:inherit;padding:0;border-radius:999px}
+html.ev .ev-tip .ev-tip-text{width:max-content;max-width:200px;background:var(--ev-fg);color:var(--ev-bg);font:500 12px/1.3 var(--ev-font);padding:7px 10px;z-index:50}
+html.ev .ev-tip .ev-tip-text::after{border-color:var(--ev-fg) transparent transparent transparent}
+/* wilsondesouza social icon */
+html.ev .ev-social{flex-direction:row;padding:0;margin:0}
+html.ev .ev-social .ev-social-item a{width:44px;height:44px;background:var(--ev-glass);border:1px solid var(--ev-line);color:var(--ev-fg)}
+html.ev .ev-social .ev-social-item a svg{width:22px;height:22px}
+/* Danishrehman786 aurora inside the landing hero card */
+html.ev .ev-aurora{position:absolute;inset:0;border-radius:inherit;z-index:0}
+/* amir_6539 starry card holds the finished story */
+html.ev .ev-starry{position:relative;border-radius:28px;padding:clamp(14px,3vw,28px);height:auto}
+html.ev .ev-starry > :not([class^="ev-stars"]){position:relative;z-index:1}
+/* aguerquin cube + Mubashir222 fill + e-coders wipe: size to the app's type */
+html.ev .ev-cube-btn{border-color:var(--ev-fg);font-family:var(--ev-font)}
+html.ev .ev-cube-btn .ev-cube-icon{background:var(--ev-fg);color:var(--ev-bg)}
+html.ev .ev-cube-btn .ev-cube-icon svg{fill:currentColor}
+html.ev .ev-cube-btn .ev-cube,html.ev .ev-cube-btn .ev-cube-side{width:170px}
+html.ev .ev-cube-btn .ev-cube-front{background:var(--ev-fg);color:var(--ev-bg)}
+html.ev .ev-cube-btn .ev-cube-top{background:var(--ev-purple)}
+html.ev .ev-cube-btn:hover{border-color:var(--ev-purple)}
+html.ev .ev-fill{font-family:var(--ev-font);border-radius:999px;border:0;cursor:pointer}
+html.ev .ev-fill-circle{background:var(--ev-purple)}
+html.ev .ev-wipe{font-family:var(--ev-font);border-radius:999px;border-color:var(--ev-fg);color:var(--ev-fg);background:transparent;font-weight:500}
+html.ev .ev-wipe:after{background-color:var(--ev-fg)}
+html.ev .ev-wipe span:last-child{color:var(--ev-bg)}
+/* Mubashir222 expanding fill, drawn with pseudo-elements so page scripts may rewrite the label.
+   Same values as the original: gray-800 base, two 10%-white curves, orange-600 circle to 14rem, sheen. */
+html.ev .ev-fill:not(:disabled),html.ev .btn-large.ev-fill:not(:disabled){
+  position:relative;isolation:isolate;overflow:hidden;color:#fff;border:1px solid var(--ev-line);border-radius:999px;letter-spacing:-.03em;font-weight:600;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 487 487' preserveAspectRatio='none'%3E%3Cpath fill-opacity='.1' fill='%23FFF' d='M0 .3c67 2.1 134.1 4.3 186.3 37 52.2 32.7 89.6 95.8 112.8 150.6 23.2 54.8 32.3 101.4 61.2 149.9 28.9 48.4 77.7 98.8 126.4 149.2H0V.3z'/%3E%3C/svg%3E") -.5rem 100%/auto 100% no-repeat,
+             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 487 487' preserveAspectRatio='none'%3E%3Cpath fill-opacity='.1' fill='%23FFF' d='M487 486.7c-66.1-3.6-132.3-7.3-186.3-37s-95.9-85.3-126.2-137.2c-30.4-51.8-49.3-99.9-76.5-151.4C70.9 109.6 35.6 54.8.3 0H487v486.7z'/%3E%3C/svg%3E") calc(100% + .75rem) 0/3rem 100% no-repeat,
+             #1f2937}
+html.ev .ev-fill::before{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-radius:9999px;background:#ea580c;transform:translate(-50%,-50%);transition:width .5s cubic-bezier(0,0,.2,1),height .5s cubic-bezier(0,0,.2,1);z-index:-1}
+html.ev .ev-fill:hover:not(:disabled)::before{width:14rem;height:14rem}
+html.ev .ev-fill::after{content:"";position:absolute;inset:0;margin-top:-.25rem;border-radius:.5rem;opacity:.3;background:linear-gradient(to bottom,transparent,transparent,#e5e7eb);pointer-events:none;z-index:-1}
+html.ev .btn-large.ev-fill:hover:not(:disabled){background-color:#1f2937;color:#fff}
+html.ev .ev-make{width:100%;min-height:64px;font-size:clamp(17px,1.6vw,21px)!important}
+html.ev .ev-make:hover:not(:disabled)::before{width:140%;height:600%}
+html.ev .ev-make:disabled{background:var(--ev-soft)!important;color:var(--ev-fg2)!important}
+/* nazar-gavrylyk progress switch: loops while busy, then plays its original "done" sequence */
+html.ev .ev-dl-wrap{margin:0 0 12px}
+html.ev .ev-dl.is-busy .ev-dl-circle::before{animation:ev-dl-installing 1.4s ease-in-out infinite alternate}
+html.ev .ev-dl.is-busy::before{animation:ev-dl-rotate 3s ease-in-out infinite}
+html.ev .ev-dl.is-busy .ev-dl-icon{opacity:0}
+html.ev .ev-dl.is-busy .ev-dl-square{opacity:1;visibility:visible}
+html.ev .log-container{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px!important;text-align:center}
+/* amir_6539 starry card around the finished story video */
+html.ev .video-container.ev-starry{background:radial-gradient(ellipse at bottom,#1b2735 0%,#090a0f 100%)!important;border-color:#2a3442!important;overflow:hidden;color:#fff}
+html.ev .video-container.ev-starry .page-title{color:#fff!important}
+html.ev .video-container.ev-starry .video-wrapper{border-radius:18px;overflow:hidden}
+/* dexter-st play button on the story player */
+html.ev .play-overlay .ev-play{transform:scale(1.15)}
+html.ev .play-overlay{background:rgba(9,8,15,.35)!important}
+
+/* alexruix loader */
+html.ev .ev-load{margin:0 auto}
+/* nazar-gavrylyk progress switch */
+html.ev .ev-dl{border-color:var(--ev-purple)}
+html.ev .ev-dl .ev-dl-circle{background-color:var(--ev-purple)}
+html.ev .ev-dl .ev-dl-title{color:var(--ev-fg);font-family:var(--ev-font);margin:0}
+/* dexter-st play button */
+html.ev .ev-play-txt{font-family:var(--ev-font);font-style:normal;font-size:1.2em}
+
+/* ---------- shared page layouts (hub, portal, studio) ---------- */
+html.ev .ev-bar{position:sticky;top:12px;z-index:60;width:auto!important;margin:12px clamp(10px,2vw,24px) 0;border-radius:999px!important;padding:10px 14px 10px 22px}
+html.ev .ev-page{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,3vw,32px) 120px;background:transparent!important}
+html.ev .ev-hero{padding:clamp(24px,6vw,72px) 0 clamp(28px,4vw,48px)}
+html.ev .ev-hero .title-main{max-width:12em;margin:0 0 24px}
+html.ev .ev-hero .subtitle-main{max-width:520px;font-size:clamp(15px,1.3vw,18px);line-height:1.6;margin:0}
+html.ev .ev-hero.center{text-align:center}
+html.ev .ev-hero.center .title-main,html.ev .ev-hero.center .subtitle-main{margin-left:auto;margin-right:auto}
+html.ev .ev-hero.center .section-title{justify-content:center;border-bottom:0!important}
+html.ev .category-filters.ev-list{margin:0 0 28px;display:inline-flex}
+html.ev .ev-list .filter-chip{border:0!important}
+html.ev .activities-grid{gap:20px}
+/* activity cards */
+html.ev .ev-act{display:flex;flex-direction:column;align-items:stretch!important;text-align:left!important;gap:6px;padding:14px 14px 18px!important;text-decoration:none}
+html.ev .ev-act-media{width:100%;position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--ev-soft);margin-bottom:10px}
+html.ev .ev-act-media img{width:100%;height:100%;object-fit:cover;display:block}
+html.ev .ev-act-media.none img{display:none}
+html.ev .ev-act-icon{position:absolute;left:10px;bottom:10px;width:40px;height:40px;display:grid;place-items:center;border-radius:999px;background:var(--ev-glass);border:1px solid var(--ev-line);font-size:20px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.ev .ev-act .activity-card-category{font:600 11px/1 var(--ev-font);letter-spacing:.12em;text-transform:uppercase;color:var(--ev-fg2);padding:0 6px}
+html.ev .ev-act .activity-card-title{font-size:clamp(20px,1.8vw,26px);padding:0 6px}
+html.ev .ev-act .activity-card-desc{color:var(--ev-fg2);font-size:14px;line-height:1.55;padding:0 6px;flex:1}
+html.ev .ev-act-play{align-self:flex-start;margin:8px 6px 0;height:44px;padding:0 22px}
+html.ev .ev-act:hover .ev-act-icon{background:#fff;color:#111}
+html.ev .ev-act.ev-cc1:hover{border-color:var(--ev-purple)!important}
+/* portal */
+html.ev .ev-portal{max-width:1080px;text-align:left;background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.ev .ev-entry-grid{display:grid!important;grid-template-columns:1.35fr 1fr;gap:20px;margin-top:8px}
+html.ev .ev-entry{display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left;padding:14px 14px 20px!important;font:inherit;color:var(--ev-fg);cursor:pointer;width:100%}
+html.ev .ev-entry .activity-card-category{font:600 11px/1 var(--ev-font);letter-spacing:.12em;text-transform:uppercase;color:var(--ev-fg2);padding:0 6px}
+html.ev .ev-entry .activity-card-title{font-size:clamp(24px,2.4vw,32px);padding:0 6px;margin:0}
+html.ev .ev-entry .activity-card-desc{color:var(--ev-fg2);font-size:15px;line-height:1.55;padding:0 6px;margin:0 0 8px;flex:1}
+html.ev .ev-entry .btn{align-self:flex-start;margin:0 6px}
+html.ev .ev-entry .ev-act-media{aspect-ratio:auto;height:clamp(150px,18vw,210px)}
+html.ev .ev-entry-emoji{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(44px,6vw,72px);z-index:3;transition:transform .8s var(--ev-ease)}
+html.ev .ev-entry:hover .ev-entry-emoji{transform:translate(-50%,-50%) scale(1.12) rotate(-6deg)}
+html.ev .ev-entry-plain{background:linear-gradient(135deg,var(--ev-lime),#c9dc2c)}
+html.ev .ev-foot-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:40px;font:600 11px/1 var(--ev-font);letter-spacing:.14em;text-transform:uppercase;color:var(--ev-fg2)}
+html.ev .ev-form .ev-input-wrap input:focus + .ev-input-border{width:100%}
+html.ev .ev-form .ev-input-border-alt{height:3px}
+html.ev .user-badge{padding:4px 4px 4px 12px}
+html.ev .user-badge img{border-radius:999px}
+html.ev .btn-fun{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px}
+@media (max-width:760px){html.ev .ev-entry-grid{grid-template-columns:1fr}}
+html.ev .ev-studio-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+@media (max-width:760px){html.ev .ev-studio-grid{grid-template-columns:1fr}}
+
+/* ---------- Activity Center games ----------
+   Outer boards are glass and follow the theme. The surfaces that hold a child's
+   drawing, a puzzle or a colour stay "paper" (light) in both themes so the
+   learning material keeps its real colours. */
+html.ev{--ev-paper:#FFFFFF;--ev-paper-2:#F5F3EE;--ev-paper-ink:#1E293B;--ev-paper-line:#E2DED5}
+html.ev[data-theme="dark"]{--ev-paper:#EEEBF5;--ev-paper-2:#E2DEEC;--ev-paper-line:#CFC9DC}
+html.ev :is(.panel-card,.matching-board,.tile-tray,.scatter-card,.drawing-card,.board-card,.tray-card,.counter-badge-bar,.train-track,.detective-panel){
+  background:var(--ev-glass)!important;border:1px solid var(--ev-line)!important;border-radius:28px!important;box-shadow:none!important;color:var(--ev-fg)!important;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html.ev :is(.stage-modal,.camera-dialog){background:var(--ev-solid)!important;color:var(--ev-fg)!important;border:1px solid var(--ev-line);border-radius:28px!important}
+html.ev :is(.palette-title,.column-header,.stage-header,.target-info h2){color:var(--ev-fg)!important;font-family:var(--ev-font);letter-spacing:-.03em}
+html.ev :is(.part-indicator,.stage-sub,.canvas-hint,.target-info p){color:var(--ev-fg2)!important}
+html.ev :is(.canvas-container,.humanoid-item,.placeholder-slot,.train-slot,.scatter-area,.puzzle-board,.puzzle-tray,.target-preview-frame,.playground-field,.field-humanoid-card,.motion-preview-box,.stage-anim-display,.scatter-item){
+  background:var(--ev-paper)!important;color:var(--ev-paper-ink);border-color:var(--ev-paper-line);border-radius:20px}
+html.ev :is(.scatter-area,.playground-field,.puzzle-tray,.stage-anim-display){background:var(--ev-paper-2)!important}
+html.ev .placeholder-slot.drag-over,html.ev .train-slot.hovered{background:#EFE7FF!important;border-color:var(--ev-purple)!important}
+html.ev .train-slot.filled,html.ev .scatter-item.counted,html.ev .field-humanoid-card.correct-pick{background:#E3F7EC!important}
+html.ev .field-humanoid-card.wrong-pick{background:#FDE8E9!important}
+html.ev .field-humanoid-name{color:var(--ev-paper-ink)!important}
+html.ev .humanoid-item.holding,html.ev .placeholder-slot.drag-over{border-color:var(--ev-purple)!important}
+/* game controls: pills that fill with ink on hover (showcase), active = ink */
+html.ev :is(.motion-btn,.preset-chip,.grid-toggle-btn,.num-btn){background:transparent!important;color:var(--ev-fg)!important;border:1px solid var(--ev-line)!important;border-radius:999px;font-family:var(--ev-font);transition:background-color .3s,color .3s,border-color .3s}
+html.ev :is(.motion-btn,.preset-chip,.grid-toggle-btn,.num-btn):hover{background:var(--ev-fg)!important;color:var(--ev-bg)!important;border-color:var(--ev-fg)!important}
+html.ev :is(.motion-btn.selected,.preset-chip.active,.grid-toggle-btn.active){background:var(--ev-purple)!important;color:#fff!important;border-color:var(--ev-purple)!important}
+html.ev .motion-btn{border-radius:20px}
+html.ev :is(.motion-btn,.motion-btn *) :is(.motion-name,.motion-desc),html.ev .motion-name{color:inherit!important}
+html.ev .motion-desc{color:inherit!important;opacity:.7}
+html.ev .num-btn.correct{background:var(--ev-green)!important;color:#fff!important;border-color:var(--ev-green)!important}
+html.ev .num-btn.wrong{background:var(--ev-red)!important;color:#fff!important;border-color:var(--ev-red)!important}
+html.ev .preset-chip.cam-btn{background:var(--ev-lime)!important;color:#111!important;border-color:var(--ev-lime)!important}
+html.ev .animate-big-btn{background:var(--ev-purple)!important;color:#fff!important;border-radius:999px!important;font-family:var(--ev-font);transition:background-color .3s,color .3s}
+html.ev .animate-big-btn:hover:not(:disabled){background:var(--ev-fg)!important;color:var(--ev-bg)!important}
+html.ev .streak-badge{background:var(--ev-lime)!important;color:#111!important;border-radius:999px}
+html.ev :is(.stage-overlay,.modal-overlay){background:rgba(9,8,15,.6)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.ev .game-container{background:transparent!important}
+html.ev .game-header{padding:clamp(16px,2.4vw,28px)!important}
+html.ev .game-header :is(h1,h2){font-size:clamp(26px,3.2vw,44px)!important;letter-spacing:-.05em;color:var(--ev-fg)!important}
+html.ev .game-header p{color:var(--ev-fg2)!important}
+
+/* ---------- Story Studio Fixer + Animation Engine (both copies) ---------- */
+html.ev{--panel-bg:var(--ev-glass);--active-bg:var(--color-primary-light)}
+html.ev :is(.header,.navbar,.sidebar){background:var(--ev-glass)!important;border-color:var(--ev-line)!important;color:var(--ev-fg);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:none!important}
+html.ev :is(.header,.navbar) :is(h1,h2,.navbar-brand){color:var(--ev-fg)!important;font-family:var(--ev-font);letter-spacing:-.03em}
+html.ev :is(.canvas-wrapper,.fixer-canvas-wrapper,.editor-container,.main-container,.preview-pane,.fixer-body){background-color:transparent!important}
+html.ev .tabs .tab{background:transparent!important;color:var(--ev-fg2)!important;font-family:var(--ev-font);transition:color .3s,box-shadow .3s}
+html.ev .tabs .tab.active{color:var(--ev-fg)!important;box-shadow:inset 0 -2px var(--ev-purple)}
+html.ev .tabs .tab:hover{color:var(--ev-fg)!important}
+html.ev .animation-btn{background:transparent!important;color:var(--ev-fg)!important;border:1px solid var(--ev-line)!important;border-radius:999px!important;font-family:var(--ev-font);transition:background-color .3s,color .3s,border-color .3s}
+html.ev .animation-btn:hover,html.ev .animation-btn.active{background:var(--ev-fg)!important;color:var(--ev-bg)!important;border-color:var(--ev-fg)!important}
+html.ev :is(.recent-item,.thumbnail-card){background:var(--ev-paper)!important;border-radius:16px}
+html.ev .preview-pane .video-container{background:var(--ev-glass)!important}
+html.ev #progress-bar{background:var(--ev-line)!important;border-radius:999px}
+html.ev #progress-fill{background:var(--ev-purple)!important;border-radius:999px}
+html.ev :is(.navbar,.fixer-navbar,.header) :is(button.btn-primary,a.btn-primary,.btn-primary){background:var(--ev-fg);color:var(--ev-bg);border:1px solid var(--ev-fg);border-radius:999px;transition:background-color .3s,color .3s}
+html.ev :is(.navbar,.fixer-navbar,.header) :is(button.btn-primary,a.btn-primary,.btn-primary):hover{background:var(--ev-bg);color:var(--ev-fg)}
+html.ev :is(.navbar,.fixer-navbar,.header) :is(button.btn-secondary,a.btn-secondary,.btn-secondary){background:transparent;color:var(--ev-fg);border:1px solid var(--ev-line);border-radius:999px;transition:background-color .3s,color .3s,border-color .3s}
+html.ev :is(.navbar,.fixer-navbar,.header) :is(button.btn-secondary,a.btn-secondary,.btn-secondary):hover{background:var(--ev-fg);color:var(--ev-bg);border-color:var(--ev-fg)}
+html.ev :is(.toolbar,#brush-properties){background:var(--ev-glass)!important;border-color:var(--ev-line)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+
+@media (max-width:640px){
+  html.ev .ev-bar{border-radius:24px!important}
+  html.ev .title-main{font-size:clamp(44px,13vw,72px)!important}
+}
+
+/* =====================================================================
+   Compact type + hover-to-read (v2). Text stays small and quiet; longer
+   copy folds away and opens, a little larger, when the reader hovers.
+   ===================================================================== */
+html.ev .title-main{font-size:clamp(34px,4.6vw,60px)!important;letter-spacing:-.05em;line-height:1;margin-bottom:.2em}
+html.ev .page-title{font-size:clamp(24px,2.6vw,34px)!important;letter-spacing:-.04em}
+html.ev :is(h2,h3,.activity-card-title,.modal-title){font-size:clamp(17px,1.5vw,21px)}
+html.ev .ev-hero{padding:clamp(18px,4vw,44px) 0 clamp(20px,3vw,32px)}
+html.ev .ev-hero .title-main{max-width:15em;margin:0 0 14px}
+html.ev .ev-entry .activity-card-title,html.ev .ev-act .activity-card-title{font-size:clamp(17px,1.4vw,20px)!important}
+html.ev .game-header :is(h1,h2){font-size:clamp(18px,1.9vw,24px)!important}
+html.ev .portal-header h1{font-size:clamp(18px,1.6vw,22px)!important}
+html.ev body{font-size:14px}
+
+/* fold-away copy: one quiet line, opens + grows on hover / keyboard focus */
+html.ev :is(.ev-hero .subtitle-main,.game-header p,.activity-hero p,.activity-card-desc,.activity-card-subtitle,.welcome-hero p){
+  font-size:13px!important;line-height:1.5!important;color:var(--ev-fg2)!important;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;
+  transition:font-size .35s var(--ev-ease),color .35s}
+html.ev :is(.ev-hero,.game-header,.activity-hero,.activity-card,.entry-card,.welcome-hero):is(:hover,:focus-within) :is(.subtitle-main,p,.activity-card-desc,.activity-card-subtitle){
+  -webkit-line-clamp:unset;font-size:15px!important;color:var(--ev-fg)!important}
+html.ev .ev-cc1:hover .activity-card-desc{color:#fff!important}
+/* card descriptions sit hidden until the card is hovered (always shown, 2 lines, on touch screens) */
+@media (hover:hover){
+  html.ev :is(.ev-act,.ev-entry) .activity-card-desc{max-height:0;opacity:0;margin:0!important;transition:max-height .5s var(--ev-ease),opacity .35s,font-size .35s}
+  html.ev :is(.ev-act,.ev-entry):is(:hover,:focus-visible,:focus-within) .activity-card-desc{max-height:6em;opacity:1}
+}
+@media (hover:none){html.ev :is(.ev-act,.ev-entry) .activity-card-desc{-webkit-line-clamp:2}}
+
+/* ---------- top-bar controls: sun/moon + snow ---------- */
+.ev-controls{display:inline-flex;align-items:center;gap:8px;margin-left:8px;flex:none}
+.ev-controls.is-floating{position:fixed;top:18px;right:20px;z-index:9000;margin:0}
+/* wilsondesouza: round icon button, ink rises from the bottom on hover */
+.ev-ctl{position:relative;overflow:hidden;display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--ev-line);background:var(--ev-glass);color:var(--ev-fg);cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:color .3s ease-in-out,border-color .3s,box-shadow .3s}
+.ev-ctl-fill{position:absolute;left:0;bottom:0;width:100%;height:0;background:var(--ev-fg);transition:height .3s ease-in-out}
+.ev-ctl:hover{color:var(--ev-bg);border-color:var(--ev-fg);box-shadow:3px 2px 45px 0 rgb(0 0 0 / 12%)}
+.ev-ctl:hover .ev-ctl-fill{height:100%}
+.ev-ctl:focus-visible{outline:2px solid var(--ev-purple);outline-offset:3px}
+.ev-ctl svg{position:relative;z-index:1;grid-area:1/1;width:18px;height:18px;transition:transform .6s var(--ev-ease),opacity .35s}
+/* sun in day, moon at night — the icon spins out and the other spins in */
+.ev-ico-moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+html.ev[data-theme="dark"] .ev-ico-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+html.ev[data-theme="dark"] .ev-ico-moon{opacity:1;transform:none}
+.ev-ico-slash{opacity:0;transition:opacity .3s}
+html.ev.ev-snow-off .ev-ico-slash{opacity:1}
+html.ev.ev-snow-off #ev-snow-btn .ev-ico-flake{opacity:.55}
+/* snow off: flakes fade away */
+.ev-snowflakes{transition:opacity .6s}
+html.ev.ev-snow-off .ev-snowflakes{opacity:0;pointer-events:none}
+html.ev.ev-snow-off .ev-snowflake{animation-play-state:paused}
+html.ev.ev-snow-off .ev-snowflake .ev-inner{animation-play-state:paused}
+/* dovatgabriel tooltip, opened below the button because it sits in the top bar */
+html.ev .ev-tip.ev-tip-below .ev-tip-text{bottom:auto;top:125%;white-space:nowrap}
+html.ev .ev-tip.ev-tip-below .ev-tip-text::after{top:auto;bottom:100%;border-color:transparent transparent var(--ev-fg) transparent}
+html.ev .ev-controls .ev-tip:focus-within .ev-tip-text{visibility:visible;opacity:1}
+
+/* formal replacements for emojis (v3) */
+html.ev .char-avatar.ev-initial{display:grid;place-items:center;font:600 18px/1 var(--ev-font)!important;letter-spacing:-.02em;color:var(--ev-bg)!important;background:var(--ev-fg)!important;border:0!important}
+html.ev .ev-entry-main .ev-entry-emoji{color:#fff}
+html.ev .ev-entry-plain .ev-entry-emoji{color:#111}
+html.ev .ev-entry-emoji svg{display:block}
+html.ev .welcome-hero-avatar{font-family:var(--ev-font);background:var(--ev-fg)!important;color:var(--ev-bg)!important}
+
+/* lists inside bordered panels need side padding (parent + teacher dashboards) */
+html.ev .list-group{padding:2px 18px!important;overflow:hidden}
+
+/* =====================================================================
+   KIDS LAYER — child-facing screens only (html.ev-kids):
+   class/avatar pickers, student home, Activity Center + games, Story Studio.
+   Bright colour, rounded type, chunky cartoon outlines with an offset shadow,
+   bouncy motion, and the family's own drawings instead of icons.
+   ===================================================================== */
+html.ev.ev-kids{
+  --kid-ink:#1F1A3A; --kid-paper:#FFFFFF; --kid-line:#1F1A3A;
+  --kid-sun:#FFC93C; --kid-coral:#FF6B6B; --kid-sky:#3EC1F3; --kid-grass:#4CD07D; --kid-grape:#9B6BFF; --kid-orange:#FF9248;
+  --kid-font:'Fredoka','Nunito',system-ui,sans-serif; --kid-body:'Nunito',system-ui,sans-serif;
+  --kid-pop:cubic-bezier(.34,1.56,.64,1);
+}
+html.ev.ev-kids[data-theme="dark"]{--kid-paper:#1E1A36;--kid-line:#F4F1FF}
+html.ev.ev-kids body{font-family:var(--kid-body);font-size:15px}
+html.ev.ev-kids :is(h1,h2,h3,h4,.title-main,.page-title,.modal-title,.activity-card-title,.column-header,.palette-title,.stage-header,.nav-brand,.portal-header h1){font-family:var(--kid-font)!important;font-weight:600;letter-spacing:-.01em!important}
+html.ev.ev-kids .title-main{font-size:clamp(34px,4.4vw,54px)!important;line-height:1.05}
+html.ev.ev-kids .page-title{font-size:clamp(28px,3.2vw,42px)!important}
+/* kids don't hover: show short descriptions plainly */
+html.ev.ev-kids :is(.ev-act,.ev-entry) .activity-card-desc{max-height:none!important;opacity:1!important;-webkit-line-clamp:2!important;margin:0!important}
+html.ev.ev-kids :is(.ev-hero .subtitle-main,.game-header p,.activity-card-desc,.activity-card-subtitle){font-size:14px!important;-webkit-line-clamp:2}
+/* section marker becomes a sticker */
+html.ev.ev-kids .section-title{display:inline-flex!important;width:auto;padding:8px 16px!important;border:3px solid var(--kid-line)!important;border-radius:999px;background:var(--kid-sun);color:#1F1A3A!important;font:600 13px/1 var(--kid-font)!important;letter-spacing:.04em!important;box-shadow:3px 3px 0 var(--kid-line);transform:rotate(-2deg)}
+html.ev.ev-kids .section-title::before{display:none}
+html.ev.ev-kids .ev-hero.center .section-title{margin-left:auto;margin-right:auto}
+
+/* chunky cartoon surfaces */
+html.ev.ev-kids :is(.panel,.entry-card,.activity-card,.stat-card,.character-card,.welcome-hero,.avatar-card,.class-button,.score-card,.video-container,.alert-banner,.matching-board,.panel-card,.scatter-card,.drawing-card,.board-card,.tray-card,.tile-tray,.train-track,.detective-panel,.game-header,.log-container){
+  background:var(--kid-paper)!important;border:3px solid var(--kid-line)!important;border-radius:26px!important;box-shadow:6px 6px 0 var(--kid-line)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.ev.ev-kids :is(.portal-header,.game-navbar,.fixer-navbar){background:var(--kid-paper)!important;border:3px solid var(--kid-line)!important;box-shadow:4px 4px 0 var(--kid-line)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.ev.ev-kids :is(.activity-card,.entry-card,.character-card,.class-button,.avatar-card){transition:transform .45s var(--kid-pop),box-shadow .3s,background-color .3s}
+html.ev.ev-kids :is(.activity-card,.entry-card,.character-card,.class-button,.avatar-card):hover{transform:translate(-3px,-5px) rotate(-1deg);box-shadow:10px 12px 0 var(--kid-line)!important}
+html.ev.ev-kids :is(.activity-card,.entry-card,.class-button,.avatar-card):active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--kid-line)!important}
+/* the purple corner card fill takes each card's colour */
+html.ev.ev-kids .ev-cc1:before,html.ev.ev-kids .ev-cc1 .ev-cc-corner{background:var(--tile,var(--kid-grape))}
+
+/* chunky buttons: colour fill, ink outline, press-down */
+html.ev.ev-kids :is(.btn,.btn-fun,.btn-massive,.btn-large,.btn-draw,.btn-fix,.filter-chip,.tab-button,.preset-chip,.grid-toggle-btn,.motion-btn,.num-btn,.animate-big-btn,.ev-form-submit):not(:disabled){
+  font-family:var(--kid-font)!important;font-weight:600!important;border:3px solid var(--kid-line)!important;border-radius:18px!important;box-shadow:4px 4px 0 var(--kid-line)!important;
+  transition:transform .3s var(--kid-pop),box-shadow .2s,background-color .25s,color .25s!important}
+html.ev.ev-kids :is(.btn,.btn-fun,.btn-large,.btn-draw,.btn-fix,.filter-chip,.preset-chip,.grid-toggle-btn,.motion-btn,.num-btn,.animate-big-btn):hover:not(:disabled){transform:translate(-2px,-3px)!important;box-shadow:6px 7px 0 var(--kid-line)!important}
+html.ev.ev-kids :is(.btn,.btn-fun,.btn-large,.btn-draw,.btn-fix,.filter-chip,.preset-chip,.grid-toggle-btn,.motion-btn,.num-btn,.animate-big-btn):active:not(:disabled){transform:translate(3px,3px)!important;box-shadow:1px 1px 0 var(--kid-line)!important}
+html.ev.ev-kids :is(.btn.btn-primary,.btn-large,.animate-big-btn,.btn.btn-success):not(:disabled){background:var(--kid-sun)!important;color:#1F1A3A!important}
+html.ev.ev-kids :is(.btn.btn-primary,.btn-large,.animate-big-btn,.btn.btn-success):hover:not(:disabled){background:var(--kid-coral)!important;color:#fff!important}
+html.ev.ev-kids :is(.btn.btn-secondary,.btn-draw,.btn-fix,.filter-chip,.preset-chip,.grid-toggle-btn,.motion-btn,.num-btn):not(:disabled){background:var(--kid-paper)!important;color:var(--ev-fg)!important}
+html.ev.ev-kids :is(.btn.btn-secondary,.btn-draw,.btn-fix,.filter-chip,.preset-chip,.grid-toggle-btn,.motion-btn,.num-btn):hover:not(:disabled){background:var(--kid-sky)!important;color:#1F1A3A!important}
+html.ev.ev-kids :is(.filter-chip.active,.preset-chip.active,.grid-toggle-btn.active,.motion-btn.selected){background:var(--kid-grape)!important;color:#fff!important}
+html.ev.ev-kids .btn-fun{background:var(--kid-grape)!important;color:#fff!important}
+html.ev.ev-kids .btn.btn-danger:not(:disabled){background:var(--kid-coral)!important;color:#fff!important}
+html.ev.ev-kids .num-btn.correct{background:var(--kid-grass)!important;color:#1F1A3A!important}
+html.ev.ev-kids .num-btn.wrong{background:var(--kid-coral)!important;color:#fff!important}
+html.ev.ev-kids .ev-list{background:transparent;border:0;box-shadow:none;gap:10px;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.ev.ev-kids .ev-list .ev-list-item::before{display:none}
+html.ev.ev-kids .category-filters.ev-list{display:flex;flex-wrap:wrap}
+/* Mubashir fill keeps its look, gets the chunky outline */
+html.ev.ev-kids .ev-make:not(:disabled){border:3px solid var(--kid-line)!important;box-shadow:5px 5px 0 var(--kid-line)!important;border-radius:22px!important}
+
+/* rotating tile colours */
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+1){--tile:var(--kid-sun)}
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+2){--tile:var(--kid-sky)}
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+3){--tile:var(--kid-coral)}
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+4){--tile:var(--kid-grass)}
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+5){--tile:var(--kid-grape)}
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+6){--tile:var(--kid-orange)}
+
+/* the family's drawings as art */
+.ev-art{display:block;background:center/contain no-repeat}
+.ev-art-0{background-image:url(kids/rahim-wave.webp)}
+.ev-art-1{background-image:url(kids/red-wave.webp)}
+.ev-art-2{background-image:url(kids/green-opening.webp)}
+.ev-art-3{background-image:url(kids/purple-walk.webp)}
+.ev-art-4{background-image:url(kids/red-dab.webp)}
+.ev-art-5{background-image:url(kids/rahim-jump.webp)}
+
+/* class picker: big coloured tiles with a dancing character */
+html.ev.ev-kids .class-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px;max-width:920px;margin:8px auto 0}
+html.ev.ev-kids .class-button{display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:0!important;overflow:hidden;background:var(--kid-paper)!important;color:var(--ev-fg)!important;font:600 20px/1.2 var(--kid-font)!important}
+html.ev.ev-kids .class-button:hover{background:var(--kid-paper)!important;color:var(--ev-fg)!important}
+html.ev.ev-kids .class-button .ev-art{height:150px;background-color:var(--tile);border-bottom:3px solid var(--kid-line);background-size:auto 88%;background-position:center 85%;transition:background-size .5s var(--kid-pop)}
+html.ev.ev-kids .class-button:hover .ev-art{background-size:auto 100%}
+html.ev.ev-kids .class-button .ev-class-name{display:block;padding:16px 14px 18px;text-align:center}
+html.ev.ev-kids .class-button .ev-class-go{display:inline-block;margin-top:6px;padding:4px 12px;border:2px solid var(--kid-line);border-radius:999px;background:var(--tile);color:#1F1A3A;font-size:13px}
+
+/* avatar picker */
+html.ev.ev-kids .avatar-grid{gap:22px}
+html.ev.ev-kids .avatar-card{background:var(--kid-paper)!important;color:var(--ev-fg)!important;padding:18px 16px 14px!important;min-width:150px}
+html.ev.ev-kids .avatar-card:hover,html.ev.ev-kids .avatar-card.selected{background:var(--tile)!important;color:#1F1A3A!important}
+html.ev.ev-kids .avatar-card .avatar-img{border:3px solid var(--kid-line);border-radius:50%;background:var(--tile)!important;width:96px;height:96px;transition:transform .45s var(--kid-pop)}
+html.ev.ev-kids .avatar-card:hover .avatar-img{transform:scale(1.08) rotate(-6deg)}
+html.ev.ev-kids .avatar-name{font:600 16px/1.2 var(--kid-font)!important;margin-top:10px}
+
+/* student home */
+html.ev.ev-kids .welcome-hero{position:relative;overflow:hidden;background:var(--kid-sun)!important;color:#1F1A3A!important;padding:26px 180px 26px 26px!important;min-height:150px}
+html.ev.ev-kids .welcome-hero h2{font-size:clamp(24px,2.6vw,34px)!important;color:#1F1A3A!important}
+html.ev.ev-kids .welcome-hero .ev-art{position:absolute;right:16px;bottom:-6px;width:150px;height:150px}
+html.ev.ev-kids .welcome-hero-avatar{border:3px solid var(--kid-line)!important;width:72px!important;height:72px!important;background:#fff!important;color:#1F1A3A!important}
+html.ev.ev-kids .activity-grid .activity-card{padding:0!important;overflow:hidden}
+html.ev.ev-kids .activity-grid .activity-card .ev-art{height:120px;background-color:var(--tile);border-bottom:3px solid var(--kid-line);background-size:auto 86%;background-position:center 90%}
+html.ev.ev-kids .activity-grid .activity-card > :not(.ev-art){padding:0 16px}
+html.ev.ev-kids .activity-grid .activity-card > :last-child{padding-bottom:16px}
+html.ev.ev-kids .activity-grid .activity-card .activity-card-title{margin-top:14px}
+html.ev.ev-kids .activity-card.completed{border-color:var(--kid-line)!important}
+html.ev.ev-kids .badge-green{background:var(--kid-grass)!important;color:#1F1A3A!important;border:2px solid var(--kid-line)!important}
+
+/* one loader for children: a jumping drawing + the alexruix bar + a plain message */
+.ev-kid-loader{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0;text-align:center}
+.ev-kid-loader .ev-art{width:120px;height:120px;animation:ev-kid-bob 1.2s ease-in-out infinite}
+.ev-kid-loader p{margin:0;font:600 17px/1.3 var(--kid-font,inherit);color:var(--ev-fg)}
+@keyframes ev-kid-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+html.ev.ev-kids .ev-skel{display:none}
+html.ev:not(.ev-kids) .ev-kid-loader.only-kids{display:none}
+html.ev.ev-kids .log-container{align-items:center}
+html.ev.ev-kids #log-console{font:600 16px/1.3 var(--kid-font)!important;color:var(--ev-fg)!important;animation:none!important}
+html.ev.ev-kids #log-console i{display:none}
+
+/* bouncy entrance for kids instead of the Alien slide */
+@keyframes ev-pop{0%{opacity:0;transform:translateY(30px) scale(.92)}70%{opacity:1}100%{opacity:1;transform:none}}
+html.ev.ev-kids .ev-up{animation:ev-pop .7s var(--kid-pop) both;animation-delay:var(--d,0s)}
+html.ev.ev-kids .ev-rise{animation:ev-pop .6s var(--kid-pop) both;animation-delay:var(--d,0s)}
+/* paper surfaces stay paper in kids mode; inner tiles get a soft outline */
+html.ev.ev-kids :is(.humanoid-item,.placeholder-slot,.train-slot,.scatter-item,.field-humanoid-card){border-width:3px!important;border-radius:18px}
+html.ev.ev-kids .class-grid{grid-template-columns:repeat(auto-fit,minmax(200px,240px))!important;justify-content:center}
+html.ev.ev-kids .ev-wipe{font-family:var(--kid-font);font-weight:600;border:3px solid var(--kid-line)!important;border-radius:18px;background:var(--kid-paper);color:var(--ev-fg);box-shadow:4px 4px 0 var(--kid-line);padding:12px 16px}
+html.ev.ev-kids .ev-wipe:after{background-color:var(--kid-sky)}
+html.ev.ev-kids .ev-wipe span:last-child{color:#1F1A3A}
+html.ev.ev-kids .activity-grid .activity-card .ev-art{width:100%;align-self:stretch;flex:none}
+html.ev.ev-kids .ev-shine{background:linear-gradient(to right,#fff 0,#FFE58A 10%,#fff 20%);-webkit-background-clip:text;background-clip:text;font-weight:600}
+html.ev.ev-kids :is(.filter-chip,.preset-chip,.grid-toggle-btn,.motion-btn):is(.active,.selected):not(:disabled){background:var(--kid-grape)!important;color:#fff!important}
+
+/* =====================================================================
+   Activity scenes (ev-system.js window.evScene): each card shows what the
+   activity is about with a small looping animation instead of a picture.
+   ===================================================================== */
+.ev-scene{display:block;width:100%;height:100%}
+.ev-scene *{transform-box:fill-box}
+.ev-scene-box{display:block;width:100%;background:var(--tile,#FFC93C);border-bottom:3px solid var(--kid-line,#1F1A3A)}
+.ev-scene .sc-arm-r{transform-origin:0% 0%}
+.ev-scene .sc-arm-l{transform-origin:100% 0%}
+.sc-wave .sc-arm-r{animation:sc-wave 1.2s ease-in-out infinite}
+@keyframes sc-wave{0%,100%{transform:rotate(-100deg)}50%{transform:rotate(-140deg)}}
+
+/* count */
+.sc-objects-counting .sc-pop{transform-origin:50% 100%;animation:sc-pop 4.5s var(--kid-pop,cubic-bezier(.34,1.56,.64,1)) infinite both}
+@keyframes sc-pop{0%{opacity:0;transform:scale(0)}10%{opacity:1;transform:scale(1.12)}16%,82%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.85)}}
+
+/* match */
+.sc-color-matcher .sc-walk{animation:sc-walk 5s ease-in-out infinite}
+@keyframes sc-walk{0%,10%{transform:translateX(0)}20%{transform:translate(30px,-4px)}30%{transform:translate(64px,0)}40%{transform:translate(98px,-4px)}48%,88%{transform:translate(129px,0)}55%{transform:translate(129px,-10px)}62%{transform:translate(129px,0)}96%,100%{transform:translate(129px,0);opacity:0}}
+.sc-color-matcher .sc-tint .sc-shirt{animation:sc-tint 5s ease infinite}
+@keyframes sc-tint{0%,46%{fill:#C9C5D6}52%,100%{fill:#FF6B6B}}
+
+/* spot */
+.sc-shape-spotter .sc-lens{animation:sc-lens 5s ease-in-out infinite}
+@keyframes sc-lens{0%{transform:translate(18px,80px)}18%,24%{transform:translate(40px,80px)}40%,46%{transform:translate(95px,80px)}62%,92%{transform:translate(150px,80px)}100%{transform:translate(18px,80px)}}
+.sc-shape-spotter .sc-ring{transform-origin:50% 50%;opacity:0;animation:sc-ring 5s ease-out infinite}
+@keyframes sc-ring{0%,64%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1)}86%{opacity:0;transform:scale(1.35)}100%{opacity:0}}
+.sc-shape-spotter .sc-found .sc-body{animation:sc-hop 5s ease-in-out infinite}
+@keyframes sc-hop{0%,66%,84%,100%{transform:translateY(0)}72%{transform:translateY(-12px)}78%{transform:translateY(0)}81%{transform:translateY(-5px)}}
+
+/* jigsaw */
+.sc-puzzle-builder .sc-piece{transform-origin:50% 50%;animation:sc-piece 5s var(--kid-pop,cubic-bezier(.34,1.56,.64,1)) infinite both}
+.sc-puzzle-builder .sc-piece-0{--fx:-60px;--fy:-12px;--fr:-25deg}
+.sc-puzzle-builder .sc-piece-1{--fx:62px;--fy:-14px;--fr:20deg}
+.sc-puzzle-builder .sc-piece-2{--fx:-62px;--fy:16px;--fr:18deg}
+.sc-puzzle-builder .sc-piece-3{--fx:60px;--fy:14px;--fr:-22deg}
+@keyframes sc-piece{0%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr));opacity:0}6%{opacity:1}22%,90%{transform:none;opacity:1}100%{opacity:0}}
+.sc-puzzle-builder .sc-reveal{transform-origin:50% 100%;animation:sc-reveal 5s var(--kid-pop,cubic-bezier(.34,1.56,.64,1)) infinite both}
+@keyframes sc-reveal{0%,40%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1.1)}56%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}
+
+/* train */
+.sc-number-sequencing .sc-car{animation:sc-car 5s ease-out infinite both}
+@keyframes sc-car{0%{transform:translateX(160px);opacity:0}8%{opacity:1}22%,90%{transform:none;opacity:1}100%{opacity:0}}
+.sc-number-sequencing .sc-train{animation:sc-chug 5s ease-in-out infinite}
+@keyframes sc-chug{0%,45%{transform:none}60%{transform:translateX(8px)}75%{transform:translateX(0)}90%{transform:translateX(8px)}100%{transform:none}}
+.sc-number-sequencing .sc-puff{transform-origin:50% 50%;animation:sc-puff 1.6s ease-out infinite}
+.sc-number-sequencing .sc-puff-2{animation-delay:.8s}
+@keyframes sc-puff{0%{opacity:0;transform:translate(0,8px) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translate(-14px,-22px) scale(1.4)}}
+
+/* colour & animate */
+.sc-color-filling .sc-brush{animation:sc-brush 5s ease-in-out infinite}
+@keyframes sc-brush{0%{transform:translate(46px,60px)}15%{transform:translate(46px,96px)}22%{transform:translate(46px,96px) rotate(-10deg)}40%,48%{transform:translate(160px,96px)}44%{transform:translate(156px,92px)}60%,100%{transform:translate(220px,40px);opacity:0}}
+.sc-color-filling .sc-paint .sc-shirt{animation:sc-paint 5s ease infinite}
+@keyframes sc-paint{0%,40%{fill:#fff}48%,94%{fill:#9B6BFF}100%{fill:#fff}}
+.sc-color-filling .sc-paint .sc-arm-r{animation:sc-paint-wave 5s ease-in-out infinite}
+@keyframes sc-paint-wave{0%,52%{transform:none}60%,76%{transform:rotate(-120deg)}68%,84%{transform:rotate(-90deg)}92%,100%{transform:none}}
+
+/* story */
+.sc-story-studio .sc-strip{animation:sc-strip 6s linear infinite}
+@keyframes sc-strip{to{transform:translateX(-228px)}}
+
+/* fixer */
+.sc-fixer .sc-fix .sc-arm-r{animation:sc-fix-arm 5s ease-in-out infinite}
+@keyframes sc-fix-arm{0%,20%{transform:rotate(50deg)}50%,92%{transform:none}100%{transform:rotate(50deg)}}
+.sc-fixer .sc-joint-fix{animation:sc-joint 5s ease-in-out infinite}
+@keyframes sc-joint{0%,20%{transform:translate(-14px,16px);fill:#FF6B6B}50%{transform:none;fill:#FF6B6B}56%,92%{transform:none;fill:#4CD07D}100%{transform:translate(-14px,16px);fill:#FF6B6B}}
+.sc-fixer .sc-hand{animation:sc-hand 5s ease-in-out infinite}
+@keyframes sc-hand{0%{transform:translate(190px,135px)}18%,20%{transform:translate(120px,117px)}50%{transform:translate(134px,101px)}62%,100%{transform:translate(200px,40px);opacity:0}}
+
+/* placements */
+html.ev .ev-scene-box{height:128px}
+html.ev .ev-act-media .ev-scene-box{position:absolute;inset:0;height:auto;border:0}
+html.ev .ev-act-media.has-scene img{display:none}
+html.ev.ev-kids .activity-grid .activity-card .ev-scene-box{width:100%;align-self:stretch;flex:none;height:128px}
+html.ev.ev-kids .ev-act-media.has-scene{border:3px solid var(--kid-line);border-radius:18px}
+
+/* class scenes */
+.ev-scene .sc-bob{animation:sc-bob 2.4s ease-in-out infinite}
+@keyframes sc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ev-scene .sc-flag{transform-origin:50% 0%;animation:sc-flag 2s ease-in-out infinite}
+@keyframes sc-flag{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.ev-scene .sc-jump{animation:sc-jump 1.6s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes sc-jump{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-16px)}}
+.ev-scene .sc-chalk-line{animation:sc-chalk 3s ease-in-out infinite}
+@keyframes sc-chalk{0%{stroke-dashoffset:84}50%,100%{stroke-dashoffset:0}}
+html.ev.ev-kids .class-button .ev-scene-box{height:150px;width:100%;flex:none;border-bottom:3px solid var(--kid-line)}
+
+/* Story Studio: Draw / Fix shrink to round icons; the name slides out on hover or keyboard focus */
+html.ev .char-actions{gap:8px;align-items:center}
+html.ev .char-actions :is(.btn-draw,.btn-fix){min-width:44px;height:44px;padding:0 13px!important;gap:0!important;justify-content:center;overflow:hidden;white-space:nowrap;transition:gap .35s var(--ev-ease),padding .35s var(--ev-ease),background-color .25s,color .25s,transform .3s,box-shadow .2s!important}
+html.ev .char-actions :is(.btn-draw,.btn-fix) i{font-size:15px;flex:none}
+html.ev .char-actions :is(.btn-draw,.btn-fix) .ev-roll{max-width:0;opacity:0;transition:max-width .4s var(--ev-ease),opacity .25s}
+html.ev .char-actions :is(.btn-draw,.btn-fix):is(:hover,:focus-visible,:focus-within){gap:8px!important;padding:0 16px!important}
+html.ev .char-actions :is(.btn-draw,.btn-fix):is(:hover,:focus-visible,:focus-within) .ev-roll{max-width:4em;opacity:1}

@@ -13,6 +13,8 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.use(morgan('dev'));
 
 // Static serving for activity assets
+// EduVision system UI (shared by every app)
+app.use('/ev', express.static(path.join(__dirname, '../shared-ui')));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Serve pre-cached character animation GIFs directly from characters directory
@@ -27,7 +29,7 @@ const ACTIVITIES = [
         id: 'story-studio',
         name: "Story Studio: Rahim's Family",
         category: 'Creative Arts & Animation',
-        icon: '📖',
+        icon: '',
         color: '#ec4899',
         description: 'Bring drawings of Rahim and family to life in an animated video story!',
         path: 'http://localhost:3001/'
@@ -36,7 +38,7 @@ const ACTIVITIES = [
         id: 'color-filling',
         name: 'Humanoid Color & Animate Studio',
         category: 'Creative Arts & Animation',
-        icon: '🎨',
+        icon: '',
         color: '#d946ef',
         description: 'Color your humanoid drawing, select an animation motion loop, and bring it to life!',
         path: '/activities/color-filling.html'
@@ -45,7 +47,7 @@ const ACTIVITIES = [
         id: 'color-matcher',
         name: 'Humanoid Color Matcher',
         category: 'Colors & Physics',
-        icon: '🧒',
+        icon: '',
         color: '#e11d48',
         description: 'Hold humanoid shapes to wiggle and place in matching color pedestals for winning jumps!',
         path: '/activities/color-matcher.html'
@@ -54,7 +56,7 @@ const ACTIVITIES = [
         id: 'shape-spotter',
         name: 'Humanoid Spotter Detective',
         category: 'Vision & Reasoning',
-        icon: '🔍',
+        icon: '',
         color: '#f59e0b',
         description: 'Spot target humanoid friends in the scattered group. Wrong picks animate sadly, correct picks jump joyfully!',
         path: '/activities/shape-spotter.html'
@@ -63,7 +65,7 @@ const ACTIVITIES = [
         id: 'objects-counting',
         name: 'Humanoid Count & Play',
         category: 'Math & Handwriting',
-        icon: '🎈',
+        icon: '',
         color: '#6366f1',
         description: 'Count scattered humanoid drawings using ML handwriting or keypad to make all characters dance!',
         path: '/activities/objects-counting.html'
@@ -72,7 +74,7 @@ const ACTIVITIES = [
         id: 'puzzle-builder',
         name: 'Humanoid Jigsaw Puzzle',
         category: 'Spatial Reasoning',
-        icon: '🧩',
+        icon: '',
         color: '#7c3aed',
         description: 'Snap humanoid puzzle pieces together to watch the character animate right inside the frame!',
         path: '/activities/puzzle-builder.html'
@@ -81,7 +83,7 @@ const ACTIVITIES = [
         id: 'number-sequencing',
         name: 'Humanoid Train Builder',
         category: 'Math & Numbers',
-        icon: '🚂',
+        icon: '',
         color: '#0891b2',
         description: 'Build ascending number tracks led by Conductor Rahim waving from the locomotive!',
         path: '/activities/number-sequencing.html'

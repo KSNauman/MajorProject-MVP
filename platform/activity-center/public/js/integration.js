@@ -35,12 +35,12 @@ class EduVisionClient {
             if (exitBtn) {
                 if (this.isTeacherAssigned) {
                     // Teacher assigned: remove "Exit Hub" and add "Back to Portal"
-                    exitBtn.textContent = 'Back to Portal 🎒';
+                    exitBtn.textContent = 'Back to Portal';
                     exitBtn.href = this.returnUrl;
                     exitBtn.title = 'Back to your assignments in the portal';
                 } else {
                     // Fun mode: provide "Exit Activity" button that functions same as "Exit Hub"
-                    exitBtn.textContent = 'Exit Activity 🏠';
+                    exitBtn.textContent = 'Exit Activity';
                     const funHubUrl = `/index.html?mode=fun&returnUrl=${encodeURIComponent(this.returnUrl)}`;
                     exitBtn.href = funHubUrl;
                     exitBtn.title = 'Back to Activity Hub';
@@ -108,7 +108,7 @@ class EduVisionClient {
     showCelebration({
         score = 100,
         stars = 3,
-        title = 'Spectacular Job! 🌟',
+        title = 'Spectacular Job!',
         message = 'You completed the activity with flying colors!',
         details = {},
         onRestart = null
@@ -127,7 +127,7 @@ class EduVisionClient {
             ? this.returnUrl 
             : `/index.html?mode=fun&returnUrl=${encodeURIComponent(this.returnUrl)}`;
         
-        const returnLabel = this.isTeacherAssigned ? 'Back to Portal 🎒' : 'Exit to Activity Hub 🏠';
+        const returnLabel = this.isTeacherAssigned ? 'Back to Portal' : 'Exit to Activity Hub';
 
         // Render celebratory modal
         const modal = document.createElement('div');
@@ -135,7 +135,7 @@ class EduVisionClient {
         modal.innerHTML = `
             <div class="eduvision-modal celebrate-modal">
                 <div class="stars-banner">
-                    ${'⭐'.repeat(stars)}
+                    ${'★'.repeat(stars)}
                 </div>
                 <h2 class="modal-title">${title}</h2>
                 <p class="modal-subtitle">${message}</p>
@@ -146,14 +146,14 @@ class EduVisionClient {
                          alt="Rahim Celebrating" 
                          class="character-anim-gif"
                          onerror="this.src='/characters/rahim/animations/wave.gif'" />
-                    <div class="character-caption">✨ Rahim is super proud of you! ✨</div>
+                    <div class="character-caption">Rahim is super proud of you!</div>
                 </div>
 
                 ${this.isFunMode ? `
                 <div class="score-card" style="background:#fdf4ff; border-color:#e879f9;">
                     <div class="score-item" style="grid-column: 1 / -1; text-align:center;">
-                        <span class="score-label" style="color:#a21caf; font-weight:700;">🎈 Free Play / Fun Mode</span>
-                        <span class="score-value" style="font-size:1.05rem; color:#86198f;">Played for fun! No grade or score recorded. 🎨</span>
+                        <span class="score-label" style="color:#a21caf; font-weight:700;">Free Play / Fun Mode</span>
+                        <span class="score-value" style="font-size:1.05rem; color:#86198f;">Played for fun! No grade or score recorded.</span>
                     </div>
                 </div>
                 ` : `
@@ -175,7 +175,7 @@ class EduVisionClient {
                 `}
 
                 <div class="modal-actions">
-                    <button class="btn btn-secondary" id="modalRestartBtn">Play Again 🔄</button>
+                    <button class="btn btn-secondary" id="modalRestartBtn">Play Again</button>
                     <a href="${returnDestination}" class="btn btn-primary">${returnLabel}</a>
                 </div>
             </div>
@@ -194,7 +194,7 @@ class EduVisionClient {
      */
     showEncouragement({
         score = 50,
-        title = 'Good Try! Keep Going! 💪',
+        title = 'Good Try! Keep Going!',
         message = "Practice makes perfect! Rahim is cheering you on!",
         details = {},
         onRetry = null
@@ -207,14 +207,14 @@ class EduVisionClient {
             ? this.returnUrl 
             : `/index.html?mode=fun&returnUrl=${encodeURIComponent(this.returnUrl)}`;
         
-        const returnLabel = this.isTeacherAssigned ? 'Back to Portal 🎒' : 'Exit to Activity Hub 🏠';
+        const returnLabel = this.isTeacherAssigned ? 'Back to Portal' : 'Exit to Activity Hub';
 
         const modal = document.createElement('div');
         modal.className = 'eduvision-overlay';
         modal.innerHTML = `
             <div class="eduvision-modal retry-modal">
                 <div class="stars-banner">
-                    ⭐ Keep Trying!
+                    Keep Trying!
                 </div>
                 <h2 class="modal-title">${title}</h2>
                 <p class="modal-subtitle">${message}</p>
@@ -225,7 +225,7 @@ class EduVisionClient {
                          alt="Rahim Encouraging" 
                          class="character-anim-gif"
                          onerror="this.src='/characters/rahim/animations/walk_in_circle.gif'" />
-                    <div class="character-caption">💡 You can do it! Give it another shot!</div>
+                    <div class="character-caption">You can do it! Give it another shot!</div>
                 </div>
 
                 ${!this.isFunMode ? `
@@ -238,7 +238,7 @@ class EduVisionClient {
                 ` : ''}
 
                 <div class="modal-actions">
-                    <button class="btn btn-primary" id="modalRetryBtn">Try Again 🔄</button>
+                    <button class="btn btn-primary" id="modalRetryBtn">Try Again</button>
                     <a href="${returnDestination}" class="btn btn-secondary">${returnLabel}</a>
                 </div>
             </div>
@@ -322,7 +322,7 @@ window.showCelebrationModal = function(options = {}) {
     if (!window.eduvisionClient) return;
     const stars = options.stars !== undefined ? options.stars : 3;
     const score = options.score !== undefined ? options.score : 100;
-    const title = options.title || 'Spectacular Job! 🌟';
+    const title = options.title || 'Spectacular Job!';
     const message = options.customMessage || options.message || 'You completed the activity with flying colors!';
     window.eduvisionClient.showCelebration({
         score,

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ev-kids">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,20 +7,24 @@
     <link rel="stylesheet" href="/css/style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- EduVision system UI -->
+    <link rel="stylesheet" href="/ev/ev-components.css">
+    <link rel="stylesheet" href="/ev/ev-system.css">
+    <script src="/ev/ev-system.js"></script>
 </head>
 <body>
-    <header class="portal-header">
+    <header class="portal-header ev-bar">
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
             <a href="http://localhost:5173" class="nav-brand">
-                <span>✨</span> EduVision
+                EduVision
             </a>
             <span class="badge badge-purple">Story Studio</span>
             <span style="font-weight: 700; color: var(--text-muted); font-size: 0.9rem;">Rahim's Family</span>
         </div>
         <div class="nav-controls">
-            <span id="story-assignment-badge" class="badge badge-blue" style="display: none;">🎒 Assigned Activity</span>
+            <span id="story-assignment-badge" class="badge badge-blue" style="display: none;">Assigned Activity</span>
             <a id="nav-return-portal" href="http://localhost:5173" class="btn btn-secondary btn-sm">
-                ← Back to Portal 🎒
+                ← Back to Portal
             </a>
             <a href="/" class="btn btn-secondary btn-sm">
                 <i class="fa-solid fa-house"></i> Home
@@ -28,19 +32,27 @@
         </div>
     </header>
 
-    <main class="dashboard-container" style="max-width: 900px; margin: 24px auto; padding: 0 20px;">
+    <main class="dashboard-container ev-page" style="max-width: 980px;">
+        <!-- Alien-style headline -->
+        <section class="ev-hero">
+            <p class="section-title">Rahim's family</p>
+            <h1 class="title-main" aria-label="Cast the family, then make the film.">Cast the
+                <span class="ev-pill purple" style="--w:3.5em" aria-hidden="true"><span class="ev-pill-track"><span>family</span><span>drawings</span><span>voices</span><span>family</span><span>drawings</span><span>voices</span></span></span>
+                then make the film.</h1>
+            <p class="subtitle-main">Add a drawing for each character, fix any that need help, then press Make Video.</p>
+        </section>
         <form id="story-form" class="character-list">
             <!-- Rahim -->
             <div class="character-card">
                 <div class="char-info">
-                    <div class="char-avatar">👦🏽</div>
+                    <div class="char-avatar ev-initial">R</div>
                     <div class="char-details">
                         <h3>Rahim</h3>
                         <p id="rahim-status" class="status-badge status-ready"><i class="fa-solid fa-check"></i> Ready</p>
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-rahim" accept="image/*" style="display: none;" onchange="handleFileSelect('rahim')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -53,14 +65,14 @@
             <!-- Sister -->
             <div class="character-card">
                 <div class="char-info">
-                    <div class="char-avatar">👧🏽</div>
+                    <div class="char-avatar ev-initial">S</div>
                     <div class="char-details">
                         <h3>Sister</h3>
                         <p id="sister-status" class="status-badge status-ready"><i class="fa-solid fa-check"></i> Ready</p>
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-sister" accept="image/*" style="display: none;" onchange="handleFileSelect('sister')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -73,14 +85,14 @@
             <!-- Mother -->
             <div class="character-card">
                 <div class="char-info">
-                    <div class="char-avatar">👩🏽</div>
+                    <div class="char-avatar ev-initial">M</div>
                     <div class="char-details">
                         <h3>Mother</h3>
                         <p id="mother-status" class="status-badge status-ready"><i class="fa-solid fa-check"></i> Ready</p>
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-mother" accept="image/*" style="display: none;" onchange="handleFileSelect('mother')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -93,14 +105,14 @@
             <!-- Father -->
             <div class="character-card">
                 <div class="char-info">
-                    <div class="char-avatar">👨🏽</div>
+                    <div class="char-avatar ev-initial">F</div>
                     <div class="char-details">
                         <h3>Father</h3>
                         <p id="father-status" class="status-badge status-ready"><i class="fa-solid fa-check"></i> Ready</p>
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-father" accept="image/*" style="display: none;" onchange="handleFileSelect('father')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -113,14 +125,14 @@
             <!-- Grandma -->
             <div class="character-card">
                 <div class="char-info">
-                    <div class="char-avatar">👵🏽</div>
+                    <div class="char-avatar ev-initial">G</div>
                     <div class="char-details">
                         <h3>Grandma</h3>
                         <p id="grandma-status" class="status-badge status-ready"><i class="fa-solid fa-check"></i> Ready</p>
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-grandma" accept="image/*" style="display: none;" onchange="handleFileSelect('grandma')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -133,14 +145,14 @@
             <!-- Grandpa -->
             <div class="character-card">
                 <div class="char-info">
-                    <div class="char-avatar">👴🏽</div>
+                    <div class="char-avatar ev-initial">G</div>
                     <div class="char-details">
                         <h3>Grandpa</h3>
                         <p id="grandpa-status" class="status-badge status-ready"><i class="fa-solid fa-check"></i> Ready</p>
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-grandpa" accept="image/*" style="display: none;" onchange="handleFileSelect('grandpa')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -150,27 +162,32 @@
                 </div>
             </div>
 
-            <button type="button" id="generate-btn" class="btn-large" onclick="generateStory()"><i class="fa-solid fa-video"></i> Make Video!</button>
+            <button type="button" id="generate-btn" class="btn-large ev-fill ev-make" onclick="generateStory()"><i class="fa-solid fa-video"></i> Make Video!</button>
         </form>
 
-        <div id="video-container" class="video-container" style="display: none;">
+        <div id="video-container" class="video-container ev-starry" style="display: none;">
+            <div class="ev-stars1" aria-hidden="true"></div><div class="ev-stars2" aria-hidden="true"></div><div class="ev-stars3" aria-hidden="true"></div>
             <h3 class="page-title" style="margin-bottom: 16px;"><i class="fa-solid fa-star"></i> Your Story!</h3>
             <div id="video-error" class="alert-error" style="display:none;"></div>
             <div class="video-wrapper">
                 <video id="result-video" controls></video>
                 <div id="play-overlay" class="play-overlay" style="display:none;">
-                    <i class="fa-solid fa-circle-play play-overlay-icon"></i>
+                    <button type="button" class="ev-play" aria-label="Play the story"><div class="ev-play-fabric"></div><span class="ev-play-txt">Play</span><span class="ev-play-txt">Stop</span><div class="ev-play-shadow ev-play-left"></div><div class="ev-play-shadow ev-play-right"></div><div class="ev-play-dot"></div><div class="ev-play-light"></div></button>
                 </div>
             </div>
             <div id="video-finish-actions" style="margin-top: 24px; display: flex; justify-content: center; gap: 16px;">
-                <a id="finish-return-btn" href="http://localhost:5173" class="btn-large" style="text-decoration: none; background: #22c55e; color: white; display: inline-flex; align-items: center; gap: 10px; font-weight: 700;">
+                <a id="finish-return-btn" href="http://localhost:5173" class="btn btn-success btn-lg" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px;">
                     <i class="fa-solid fa-circle-check"></i> Finished! Back to EduVision
                 </a>
             </div>
         </div>
 
         <div id="log-container" class="log-container" style="display: none;">
-            <div id="log-console" class="animate-bounce"><i class="fa-solid fa-wand-magic-sparkles"></i> Getting ready...</div>
+            <div class="ev-kid-loader" aria-hidden="true">
+                <span class="ev-art ev-art-5"></span>
+                <div class="ev-load"><span class="ev-load-text">making</span><span class="ev-load-bar"></span></div>
+            </div>
+            <div id="log-console" class="animate-bounce"><i class="fa-solid fa-wand-magic-sparkles"></i> Getting your story ready...</div>
         </div>
     </main>
 
@@ -332,14 +349,25 @@
 
 
 
+        // nazar-gavrylyk switch: spins while the server works, then plays its "done" sequence
+        function evProgress(state) {
+            const el = document.getElementById('ev-progress');
+            if (!el) return;
+            const input = el.querySelector('input');
+            el.classList.toggle('is-busy', state === 'busy');
+            input.checked = false;
+            if (state === 'done') { void el.offsetWidth; input.checked = true; }
+        }
+
         async function generateStory() {
             const btn = document.getElementById('generate-btn');
             btn.disabled = true;
-            btn.innerText = "Making your story... ✨";
+            btn.innerText = "Making your story...";
+            evProgress('busy');
             
             document.getElementById('log-container').style.display = 'block';
             const logConsole = document.getElementById('log-console');
-            logConsole.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Getting ready...';
+            logConsole.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Getting your story ready...';
             
             let es = new EventSource('/api/logs/stream');
             es.onmessage = function(event) {
@@ -394,13 +422,14 @@
                                     videoError.textContent = "Error: Video URL is missing from the response.";
                                     videoError.style.display = 'block';
                                     logConsole.innerHTML = '<span style="color: #ef4444;"><i class="fa-solid fa-xmark"></i> Missing video resource</span>';
-                                    btn.disabled = false;
+                                    btn.disabled = false; evProgress(false);
                                     btn.innerHTML = '<i class="fa-solid fa-video"></i> Make Video!';
                                     return;
                                 }
 
                                 videoEl.src = job.finalVideoUrl;
                                 logConsole.innerHTML = '<i class="fa-solid fa-check"></i> Story ready!';
+                                evProgress('done');
                                 
                                 videoEl.onerror = () => {
                                     videoError.textContent = "Error: Failed to load the video resource.";
@@ -453,13 +482,13 @@
                                     }
                                 }
 
-                                btn.disabled = false;
+                                btn.disabled = false; evProgress(false);
                                 btn.innerHTML = '<i class="fa-solid fa-video"></i> Make Video!';
                             } else if (job.status === 'FAILED') {
                                 clearInterval(pollInt);
                                 es.close();
                                 logConsole.innerHTML = '<span style="color: #ef4444;"><i class="fa-solid fa-xmark"></i> Story generation failed</span>';
-                                btn.disabled = false;
+                                btn.disabled = false; evProgress(false);
                                 btn.innerText = "Retry Video";
                             }
                         } catch(err) {
@@ -478,7 +507,7 @@
             }
             
             if (es) es.close();
-            btn.disabled = false;
+            btn.disabled = false; evProgress(false);
             btn.innerHTML = '<i class="fa-solid fa-video"></i> Make Video!';
         }
 
