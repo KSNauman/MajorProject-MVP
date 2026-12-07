@@ -25,7 +25,6 @@ const Skeleton = ({ label }) => (
   <div role="status" style={{ marginTop: 40 }}>
     <div className="ev-skel" aria-hidden="true"><div className="ev-skel-wrap"><div className="ev-skel-circle" /><div className="ev-skel-line-1" /><div className="ev-skel-line-2" /><div className="ev-skel-line-3" /><div className="ev-skel-line-4" /></div></div>
     <div className="ev-kid-loader only-kids" aria-hidden="true">
-      <span className="ev-art ev-art-5"></span>
       <div className="ev-load"><span className="ev-load-text">loading</span><span className="ev-load-bar"></span></div>
     </div>
     <p className="text-center" style={{ color: 'var(--text-muted)' }}>{label}</p>
