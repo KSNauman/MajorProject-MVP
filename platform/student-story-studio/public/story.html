@@ -183,10 +183,7 @@
         </div>
 
         <div id="log-container" class="log-container" style="display: none;">
-            <div class="ev-kid-loader" aria-hidden="true">
-                <span class="ev-art ev-art-5"></span>
-                <div class="ev-load"><span class="ev-load-text">making</span><span class="ev-load-bar"></span></div>
-            </div>
+            <div class="ev-load" id="ev-progress" aria-hidden="true" hidden><span class="ev-load-text">making</span><span class="ev-load-bar"></span></div>
             <div id="log-console" class="animate-bounce"><i class="fa-solid fa-wand-magic-sparkles"></i> Getting your story ready...</div>
         </div>
     </main>
@@ -350,13 +347,10 @@
 
 
         // nazar-gavrylyk switch: spins while the server works, then plays its "done" sequence
+        // loading bar: shown only while the story is being made
         function evProgress(state) {
             const el = document.getElementById('ev-progress');
-            if (!el) return;
-            const input = el.querySelector('input');
-            el.classList.toggle('is-busy', state === 'busy');
-            input.checked = false;
-            if (state === 'done') { void el.offsetWidth; input.checked = true; }
+            if (el) el.hidden = state !== 'busy';
         }
 
         async function generateStory() {
