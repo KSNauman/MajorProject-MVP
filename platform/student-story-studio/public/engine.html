@@ -61,6 +61,10 @@
         .thumbnail-card:hover .delete-btn { opacity: 1; }
         .delete-btn:hover { transform: scale(1.1); }
       </style>
+    <!-- EduVision system UI -->
+    <link rel="stylesheet" href="/ev/ev-components.css">
+    <link rel="stylesheet" href="/ev/ev-system.css">
+    <script src="/ev/ev-system.js"></script>
 </head>
 <body>
 
@@ -76,7 +80,7 @@
             <img id="result-video" style="display: none;" />
             
             <div class="loading-overlay" id="loading-overlay">
-                <div class="spinner"></div>
+                <div class="ev-load" aria-hidden="true"><span class="ev-load-text">loading</span><span class="ev-load-bar"></span></div>
                 <div id="progress-text">Generating...</div>
                 <div id="progress-bar"><div id="progress-fill"></div></div>
             </div>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Humanoid Color Matcher 🎨✨ | EduVision</title>
+    <title>Humanoid Color Matcher | EduVision</title>
     <link rel="stylesheet" href="/css/style.css">
     <style>
         .matching-board {
@@ -197,21 +197,25 @@
             100% { transform: rotate(14deg) translateY(4px); }
         }
     </style>
+    <!-- EduVision system UI -->
+    <link rel="stylesheet" href="/ev/ev-components.css">
+    <link rel="stylesheet" href="/ev/ev-system.css">
+    <script src="/ev/ev-system.js"></script>
 </head>
 <body>
     <header class="game-navbar">
-        <a href="/index.html" class="nav-brand"><span>🎨</span> Humanoid Color Matcher</a>
+        <a href="/index.html" class="nav-brand">Humanoid Color Matcher</a>
         <div class="nav-controls">
-            <div class="score-badge">⭐ Score: <span id="scoreVal">0</span></div>
-            <div class="stars-badge">🎯 Matched: <span id="matchVal">0/6</span></div>
-            <a id="navExitBtn" href="/index.html" class="btn btn-secondary">Exit Activity 🏠</a>
+            <div class="score-badge">Score: <span id="scoreVal">0</span></div>
+            <div class="stars-badge">Matched: <span id="matchVal">0/6</span></div>
+            <a id="navExitBtn" href="/index.html" class="btn btn-secondary">Exit Activity</a>
         </div>
     </header>
 
     <main class="game-container" style="max-width:1150px;">
         <div class="activity-hero" style="text-align:center; margin-bottom:20px;">
-            <h1 style="font-size:2rem; font-weight:900; color:#1e293b;">Match Each Solid Color Humanoid to Its Placeholder! ✨</h1>
-            <p style="color:#64748b; font-size:1.05rem;">
+            <h1 style="font-size:2rem; font-weight:900; color:var(--text-main);">Match Each Solid Color Humanoid to Its Placeholder!</h1>
+            <p style="color:var(--text-muted); font-size:1.05rem;">
                 Hold the humanoid to watch it <strong>wiggle</strong>! Place it in the right slot to see <strong>THAT DRAWING jump with joy</strong>, or make a <strong>sad walk</strong> if it's wrong!
             </p>
         </div>
@@ -220,7 +224,7 @@
             <!-- Left: Solid Color Humanoid Drawings -->
             <div>
                 <div class="column-header">
-                    <span>🧒 Solid Color Humanoids</span>
+                    <span>Solid Color Humanoids</span>
                 </div>
                 <div class="humanoid-rack" id="humanoidRack">
                     <!-- Populated by JS -->
@@ -230,7 +234,7 @@
             <!-- Right: Color Placeholders with Names -->
             <div>
                 <div class="column-header">
-                    <span>🎯 Color Placeholders</span>
+                    <span>Color Placeholders</span>
                 </div>
                 <div class="placeholder-rack" id="placeholderRack">
                     <!-- Populated by JS -->
@@ -243,12 +247,12 @@
     <script src="/js/integration.js"></script>
     <script>
         const COLOR_SET = [
-            { id: 'red', name: 'Ruby Red', hex: '#ef4444', emoji: '🔴' },
-            { id: 'blue', name: 'Royal Blue', hex: '#3b82f6', emoji: '🔵' },
-            { id: 'green', name: 'Forest Green', hex: '#22c55e', emoji: '🟢' },
-            { id: 'yellow', name: 'Sun Yellow', hex: '#eab308', emoji: '🟡' },
-            { id: 'purple', name: 'Vivid Purple', hex: '#a855f7', emoji: '🟣' },
-            { id: 'orange', name: 'Sunset Orange', hex: '#f97316', emoji: '🟠' }
+            { id: 'red', name: 'Ruby Red', hex: '#ef4444', emoji: '' },
+            { id: 'blue', name: 'Royal Blue', hex: '#3b82f6', emoji: '' },
+            { id: 'green', name: 'Forest Green', hex: '#22c55e', emoji: '' },
+            { id: 'yellow', name: 'Sun Yellow', hex: '#eab308', emoji: '' },
+            { id: 'purple', name: 'Vivid Purple', hex: '#a855f7', emoji: '' },
+            { id: 'orange', name: 'Sunset Orange', hex: '#f97316', emoji: '' }
         ];
 
         let matchedCount = 0;
@@ -448,7 +452,7 @@
                     score: score,
                     timeSeconds: 35,
                     stars: 3,
-                    customMessage: 'Super Matcher! Every solid-color humanoid drawing is joyously jumping! 🌟'
+                    customMessage: 'Super Matcher! Every solid-color humanoid drawing is joyously jumping!'
                 });
             }
         }

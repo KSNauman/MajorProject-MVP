@@ -5,50 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EduVision Activities Hub</title>
     <link rel="stylesheet" href="/css/style.css">
+    <!-- EduVision system UI -->
+    <link rel="stylesheet" href="/ev/ev-components.css">
+    <link rel="stylesheet" href="/ev/ev-system.css">
+    <script src="/ev/ev-system.js"></script>
 </head>
 <body>
-    <header class="portal-header">
+    <header class="portal-header ev-bar">
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
             <a href="/index.html" class="nav-brand">
-                <span>✨</span> EduVision
+                EduVision
             </a>
             <span class="badge badge-purple">Activities Hub</span>
         </div>
         <div class="nav-controls">
-            <span id="playerBadge" class="badge badge-blue" style="display:none;">🎒 Student</span>
+            <span id="playerBadge" class="badge badge-blue" style="display:none;">Student</span>
             <a id="portalReturnBtn" href="http://localhost:5173/" class="btn btn-secondary btn-sm">
-                ← Back to Portal 🎒
+                ← Back to Portal
             </a>
         </div>
     </header>
 
-    <main class="game-container">
+    <main class="game-container ev-page">
         <div id="funModeBanner" class="alert-banner alert-info" style="display:none; margin-bottom: 20px; justify-content: space-between; align-items: center;">
-            <div>🎡 <strong>Free Play Mode:</strong> Play any activity for practice!</div>
-            <a id="funBackToPortal" href="http://localhost:5173/" class="btn btn-secondary btn-sm" style="background: white;">
-                Back to Portal 🎒
+            <div><strong>Free Play Mode:</strong> Play any activity for practice!</div>
+            <a id="funBackToPortal" href="http://localhost:5173/" class="btn btn-secondary btn-sm">
+                Back to Portal
             </a>
         </div>
 
-        <section class="welcome-hero">
-            <div class="welcome-hero-avatar">🎡</div>
-            <div>
-                <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin: 0;">
-                    Activities Playground
-                </h2>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin: 4px 0 0 0;">
-                    Interactive learning games and creative challenges.
-                </p>
-            </div>
+        <!-- Alien-style headline: section marker, huge type, a lime pill with words sliding through -->
+        <section class="ev-hero">
+            <p class="section-title">Activities playground</p>
+            <h1 class="title-main" aria-label="Play, count, match, spot, build and colour, and watch it move.">Play,
+                <span class="ev-pill lime" style="--w:3.3em" aria-hidden="true"><span class="ev-pill-track"><span>count</span><span>match</span><span>spot</span><span>build</span><span>colour</span><span>count</span><span>match</span><span>spot</span><span>build</span><span>colour</span></span></span>
+                and watch it move.</h1>
+            <p class="subtitle-main">Seven games where the reward is a child's own drawing coming to life.</p>
         </section>
 
-        <div class="category-filters" id="categoryFilters">
-            <button class="filter-chip active" data-category="ALL">All (7)</button>
-            <button class="filter-chip" data-category="Creative Arts">Creative Arts</button>
-            <button class="filter-chip" data-category="Colors & Physics">Color Match</button>
-            <button class="filter-chip" data-category="Vision & Reasoning">Spotter</button>
-            <button class="filter-chip" data-category="Math">Math & Counting</button>
-            <button class="filter-chip" data-category="Spatial">Puzzles</button>
+        <!-- HetPatel69 selection list -->
+        <div class="category-filters ev-list" id="categoryFilters" role="group" aria-label="Filter activities">
+            <button class="filter-chip ev-list-item active" data-category="ALL">All (7)</button>
+            <button class="filter-chip ev-list-item" data-category="Creative Arts">Creative Arts</button>
+            <button class="filter-chip ev-list-item" data-category="Colors & Physics">Color Match</button>
+            <button class="filter-chip ev-list-item" data-category="Vision & Reasoning">Spotter</button>
+            <button class="filter-chip ev-list-item" data-category="Math">Math &amp; Counting</button>
+            <button class="filter-chip ev-list-item" data-category="Spatial">Puzzles</button>
         </div>
 
         <section class="activities-grid" id="activitiesGrid">
@@ -100,22 +102,20 @@
             });
 
             filtered.forEach(act => {
+                // Prince4fff corner card: the purple corner grows to fill the card on hover
                 const card = document.createElement('a');
-                card.className = 'activity-card';
+                card.className = 'activity-card ev-cc1 ev-act';
                 const sep = act.path.includes('?') ? '&' : '?';
                 const queryString = query && query.startsWith('?') ? query.slice(1) : query;
                 card.href = queryString ? `${act.path}${sep}${queryString}` : act.path;
 
                 card.innerHTML = `
-                    <div>
-                        <div class="activity-card-icon">${act.icon}</div>
-                        <div class="activity-card-category">${act.category}</div>
-                        <h3 class="activity-card-title">${act.name}</h3>
-                        <p class="activity-card-desc">${act.description}</p>
-                    </div>
-                    <button class="btn btn-primary" style="width: 100%; margin-top: 12px;">
-                        Play Activity ▶️
-                    </button>
+                    <div class="ev-act-media"><img src="/ev/previews/${act.id}.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"></div>
+                    <div class="activity-card-category">${act.category}</div>
+                    <h3 class="activity-card-title">${act.name}</h3>
+                    <p class="activity-card-desc">${act.description}</p>
+                    <span class="btn btn-primary ev-act-play">Play <span class="ev-arrow" aria-hidden="true">↗</span></span>
+                    <div class="ev-cc-corner" aria-hidden="true"><div class="ev-cc-arrow">→</div></div>
                 `;
                 grid.appendChild(card);
             });

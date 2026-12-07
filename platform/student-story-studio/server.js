@@ -48,6 +48,8 @@ app.use('/uploads', createProxyMiddleware({
     }
 }));
 
+// EduVision system UI (shared by every app)
+app.use('/ev', express.static(path.join(__dirname, '../shared-ui')));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(errorHandler);

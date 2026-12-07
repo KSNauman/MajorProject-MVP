@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Humanoid Count & Play Playground 🧒🎈 | EduVision</title>
+    <title>Humanoid Count & Play Playground | EduVision</title>
     <link rel="stylesheet" href="/css/style.css">
     <style>
         .counting-layout {
@@ -195,60 +195,64 @@
             font-weight: 800;
         }
     </style>
+    <!-- EduVision system UI -->
+    <link rel="stylesheet" href="/ev/ev-components.css">
+    <link rel="stylesheet" href="/ev/ev-system.css">
+    <script src="/ev/ev-system.js"></script>
 </head>
 <body>
     <header class="game-navbar">
-        <a href="/index.html" class="nav-brand"><span>🧒</span> Humanoid Count & Play</a>
+        <a href="/index.html" class="nav-brand">Humanoid Count & Play</a>
         <div class="nav-controls">
-            <div class="score-badge">⭐ Score: <span id="scoreVal">0</span></div>
+            <div class="score-badge">Score: <span id="scoreVal">0</span></div>
             <div class="stars-badge">Round: <span id="roundVal">1/5</span></div>
-            <a id="navExitBtn" href="/index.html" class="btn btn-secondary">Exit Activity 🏠</a>
+            <a id="navExitBtn" href="/index.html" class="btn btn-secondary">Exit Activity</a>
         </div>
     </header>
 
     <main class="game-container" style="max-width:1150px;">
         <div class="activity-hero" style="text-align:center; margin-bottom:16px;">
-            <h1 style="font-size:1.85rem; font-weight:900; color:#1e293b;">Count the Humanoid Drawings in the Playground! 🎈</h1>
-            <p style="color:#64748b; font-size:1rem;">Tap each friend to count them out loud. Write or select the number to see everyone jump and celebrate!</p>
+            <h1 style="font-size:1.85rem; font-weight:900; color:var(--text-main);">Count the Humanoid Drawings in the Playground!</h1>
+            <p style="color:var(--text-muted); font-size:1rem;">Tap each friend to count them out loud. Write or select the number to see everyone jump and celebrate!</p>
         </div>
 
         <div class="counting-layout">
             <!-- Left: Humanoid Drawing Scatter Area -->
             <div class="scatter-card">
                 <div class="counter-badge-bar">
-                    <span style="color:#64748b;">Counted: <strong id="tappedCount" style="color:#4f46e5; font-size:1.25rem;">0</strong></span>
-                    <span style="color:#64748b;">Spelling: <strong id="spellingWord" style="color:#10b981; font-size:1.15rem;">-</strong></span>
-                    <button class="btn btn-secondary" style="padding:6px 14px; font-size:0.85rem;" onclick="scatterAgain()">🎲 Rescatter</button>
+                    <span style="color:var(--text-muted);">Counted: <strong id="tappedCount" style="color:var(--color-primary); font-size:1.25rem;">0</strong></span>
+                    <span style="color:var(--text-muted);">Spelling: <strong id="spellingWord" style="color:#10b981; font-size:1.15rem;">-</strong></span>
+                    <button class="btn btn-secondary" style="padding:6px 14px; font-size:0.85rem;" onclick="scatterAgain()">Rescatter</button>
                 </div>
 
                 <div class="scatter-area" id="scatterArea">
                     <!-- Humanoid drawings populated by JS -->
                 </div>
 
-                <div style="font-size:0.85rem; color:#64748b; text-align:center;">
-                    💡 Tap drawings one by one to count them! Correct count makes everyone dance!
+                <div style="font-size:0.85rem; color:var(--text-muted); text-align:center;">
+                    Tap drawings one by one to count them! Correct count makes everyone dance!
                 </div>
             </div>
 
             <!-- Right: ML Handwriting Slate + Keypad -->
             <div class="drawing-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <h3 style="color:#1e293b; margin:0; font-size:1.15rem;">✍️ Write or Tap Count</h3>
-                    <span style="font-size:0.75rem; background:#e0e7ff; color:#4338ca; padding:4px 8px; border-radius:8px; font-weight:800;">ML AI Slate</span>
+                    <h3 style="color:var(--text-main); margin:0; font-size:1.15rem;">Write or Tap Count</h3>
+                    <span style="font-size:0.75rem; background:#e0e7ff; color:var(--color-primary); padding:4px 8px; border-radius:8px; font-weight:800;">ML AI Slate</span>
                 </div>
                 
                 <div class="canvas-container">
                     <canvas id="drawingCanvas" width="400" height="200"></canvas>
-                    <div class="canvas-hint" id="canvasHint">Write digit here with mouse/finger ✍️</div>
+                    <div class="canvas-hint" id="canvasHint">Write digit here with mouse/finger</div>
                 </div>
 
                 <div class="actions-row">
-                    <button class="btn btn-primary" id="btnCheckSlate" onclick="checkDrawnDigit()">Check Drawing ✔</button>
+                    <button class="btn btn-primary" id="btnCheckSlate" onclick="checkDrawnDigit()">Check Drawing</button>
                     <button class="btn btn-secondary" onclick="clearCanvas()">Clear ✕</button>
                 </div>
 
                 <div style="margin-top: 14px; text-align: center;">
-                    <span style="font-size: 0.85rem; font-weight: 800; color: #94a3b8; text-transform: uppercase;">Or Tap Number Directly</span>
+                    <span style="font-size: 0.85rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Or Tap Number Directly</span>
                     <div class="keypad-grid" id="keypadGrid">
                         <button class="num-btn" id="num-1" onclick="submitAnswer(1)">1</button>
                         <button class="num-btn" id="num-2" onclick="submitAnswer(2)">2</button>
@@ -484,12 +488,12 @@
 
             if (!hasDrawn) {
                 alert.style.color = '#f59e0b';
-                alert.innerText = "Please write a number on the slate first, or tap a number below! ✏️";
+                alert.innerText = "Please write a number on the slate first, or tap a number below!";
                 return;
             }
 
             alert.style.color = '#6366f1';
-            alert.innerText = "Analyzing handwritten digit with ML model... 🤖";
+            alert.innerText = "Analyzing handwritten digit with ML model...";
 
             try {
                 const result = await window.mlDigitRecognizer.recognizeFromCanvas(canvas);
@@ -582,7 +586,7 @@
                     score,
                     timeSeconds: 40,
                     stars,
-                    customMessage: `Super Counter! You counted all humanoid friends and made the entire classroom dance! 🌟`
+                    customMessage: `Super Counter! You counted all humanoid friends and made the entire classroom dance!`
                 });
             }
         }

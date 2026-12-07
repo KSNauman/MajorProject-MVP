@@ -200,6 +200,10 @@
         .toast.error { background: #e74c3c; }
 
     </style>
+    <!-- EduVision system UI -->
+    <link rel="stylesheet" href="/ev/ev-components.css">
+    <link rel="stylesheet" href="/ev/ev-system.css">
+    <script src="/ev/ev-system.js"></script>
 </head>
 <body>
 
@@ -217,15 +221,15 @@
 
     <div class="editor-container">
         <div class="toolbar" id="toolbar" style="display: none;">
-            <button class="tool-btn active" id="tool-drag" title="Drag Keypoints" onclick="setMode('drag')">
+            <div class="ev-tip"><button class="tool-btn active" id="tool-drag" title="Drag Keypoints" onclick="setMode('drag')">
                 <i class="fa-solid fa-arrow-pointer"></i>
-            </button>
-            <button class="tool-btn" id="tool-erase" title="Eraser" onclick="setMode('erase')">
+            </button><div class="ev-tip-text">Move the joints</div></div>
+            <div class="ev-tip"><button class="tool-btn" id="tool-erase" title="Eraser" onclick="setMode('erase')">
                 <i class="fa-solid fa-eraser"></i>
-            </button>
-            <button class="tool-btn" id="tool-draw" title="Draw Limbs" onclick="setMode('draw')">
+            </button><div class="ev-tip-text">Rub out marks</div></div>
+            <div class="ev-tip"><button class="tool-btn" id="tool-draw" title="Draw Limbs" onclick="setMode('draw')">
                 <i class="fa-solid fa-pen"></i>
-            </button>
+            </button><div class="ev-tip-text">Draw a missing limb</div></div>
         </div>
 
         <div class="canvas-wrapper">
@@ -244,7 +248,7 @@
     </div>
 
     <div class="loading-overlay" id="loading-overlay">
-        <div class="spinner"></div>
+        <div class="ev-load" aria-hidden="true"><span class="ev-load-text">loading</span><span class="ev-load-bar"></span></div>
         <div style="margin-top: 16px; font-weight: 500; color: var(--text-main);" id="loading-text">Processing...</div>
     </div>
 
