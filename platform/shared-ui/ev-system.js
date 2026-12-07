@@ -189,7 +189,7 @@
 
   /* ---------- Alien motion: rising headings, sliding cards, rolling labels ---------- */
   var HEAD = '.title-main, .page-title, .activity-hero h1, .welcome-hero h1, .welcome-hero h2, .section-title, .modal-title, main h1, .container > h1, .dashboard-container > h1, .dashboard-container > h2';
-  var CARD = '.entry-card, .activity-card, .stat-card, .character-card, .panel, .avatar-card, .class-button, .welcome-hero, .score-card, .video-container, .ev-cc1, .list-item';
+  var CARD = '.entry-card, .activity-card, .stat-card, .character-card, .panel, .avatar-card, .class-button, .welcome-hero, .score-card, .video-container, .ev-cc1';
   var ROLL = '.btn, .btn-fun, .btn-massive, .btn-large, .btn-draw, .btn-fix, .filter-chip, .tab-button, .modal-actions button';
 
   function installMotion() {
@@ -249,6 +249,140 @@
       });
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
+
+  /* ---------- activity scenes: a small looping animation that shows what each activity is ---------- */
+  var INK = '#1F1A3A', SUN = '#FFC93C', CORAL = '#FF6B6B', SKY = '#3EC1F3', GRASS = '#4CD07D', GRAPE = '#9B6BFF', ORANGE = '#FF9248';
+  // one cartoon figure, feet at (x, y); parts carry classes so a scene can animate them
+  function fig(x, y, shirt, extra, s) {
+    s = s || 1;
+    return '<g class="sc-fig ' + (extra || '') + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+      '<g class="sc-body">' +
+      '<path d="M-5 -8 L-10 10 M5 -8 L10 10" stroke="' + INK + '" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+      '<path class="sc-arm-l" d="M-9 -26 L-18 -14" stroke="' + INK + '" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+      '<path class="sc-arm-r" d="M9 -26 L18 -14" stroke="' + INK + '" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+      '<rect class="sc-shirt" x="-10" y="-31" width="20" height="24" rx="8" fill="' + shirt + '" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle class="sc-head" cx="0" cy="-42" r="10" fill="#FFE2C6" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="-3.5" cy="-43" r="1.6" fill="' + INK + '"/><circle cx="3.5" cy="-43" r="1.6" fill="' + INK + '"/>' +
+      '<path d="M-3.5 -38.5 Q0 -35.5 3.5 -38.5" stroke="' + INK + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+      '</g></g>';
+  }
+  function bubble(x, y, n, cls, d) {
+    return '<g class="' + cls + '" style="animation-delay:' + d + 's"><circle cx="' + x + '" cy="' + y + '" r="12" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="15" fill="' + INK + '">' + n + '</text></g>';
+  }
+  var SCENES = {
+    // count: friends pop in one by one, each with its number
+    'objects-counting': function () {
+      return [60, 120, 180].map(function (x, i) {
+        return '<g class="sc-pop" style="animation-delay:' + (i * 0.6) + 's">' + fig(x, 118, [CORAL, SKY, GRASS][i]) + '</g>' + bubble(x, 22, i + 1, 'sc-pop', i * 0.6 + 0.15);
+      }).join('');
+    },
+    // match: a grey friend walks into the coral slot and takes its colour
+    'color-matcher': function () {
+      return '<rect x="150" y="50" width="62" height="78" rx="14" fill="#fff" stroke="' + CORAL + '" stroke-width="4" stroke-dasharray="8 6"/>' +
+        '<circle cx="181" cy="40" r="8" fill="' + CORAL + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<rect x="30" y="20" width="44" height="14" rx="7" fill="' + SKY + '" stroke="' + INK + '" stroke-width="2.5" opacity=".9"/>' +
+        '<g class="sc-walk">' + fig(52, 118, '#C9C5D6', 'sc-tint') + '</g>';
+    },
+    // spot: a magnifying glass checks each friend and finds the right one
+    'shape-spotter': function () {
+      return [40, 95, 150, 205].map(function (x, i) { return fig(x, 120, [SKY, GRASS, CORAL, ORANGE][i], i === 2 ? 'sc-found' : '', 0.85); }).join('') +
+        '<circle class="sc-ring" cx="150" cy="88" r="30" fill="none" stroke="' + SUN + '" stroke-width="5"/>' +
+        '<g class="sc-lens"><circle cx="0" cy="0" r="17" fill="rgba(255,255,255,.35)" stroke="' + INK + '" stroke-width="4"/><path d="M12 12 L26 26" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/></g>';
+    },
+    // jigsaw: four pieces snap into the board, then the friend appears and waves
+    'puzzle-builder': function () {
+      var c = [SUN, SKY, CORAL, GRASS], p = '';
+      [[70, 18], [120, 18], [70, 68], [120, 68]].forEach(function (q, i) {
+        p += '<rect class="sc-piece sc-piece-' + i + '" x="' + q[0] + '" y="' + q[1] + '" width="50" height="50" rx="8" fill="' + c[i] + '" stroke="' + INK + '" stroke-width="3" style="animation-delay:' + (i * 0.35) + 's"/>';
+      });
+      return '<rect x="66" y="14" width="108" height="108" rx="12" fill="#fff" stroke="' + INK + '" stroke-width="3" stroke-dasharray="6 5"/>' + p +
+        '<g class="sc-reveal">' + fig(120, 112, '#fff', 'sc-wave') + '</g>';
+    },
+    // train: numbered cars roll in, in order, then the train puffs along
+    'number-sequencing': function () {
+      var cars = '';
+      [1, 2, 3].forEach(function (n, i) {
+        var x = 92 + i * 44;
+        cars += '<g class="sc-car" style="animation-delay:' + (i * 0.5) + 's"><rect x="' + x + '" y="72" width="38" height="30" rx="6" fill="' + [SKY, GRASS, CORAL][i] + '" stroke="' + INK + '" stroke-width="3"/>' +
+          '<text x="' + (x + 19) + '" y="93" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="16" fill="' + INK + '">' + n + '</text>' +
+          '<circle cx="' + (x + 9) + '" cy="106" r="5" fill="' + INK + '"/><circle cx="' + (x + 29) + '" cy="106" r="5" fill="' + INK + '"/></g>';
+      });
+      return '<path d="M10 113 H230" stroke="' + INK + '" stroke-width="3" stroke-dasharray="10 6"/>' +
+        '<g class="sc-train"><rect x="30" y="64" width="56" height="38" rx="8" fill="' + SUN + '" stroke="' + INK + '" stroke-width="3"/>' +
+        '<rect x="62" y="46" width="22" height="20" rx="4" fill="' + SUN + '" stroke="' + INK + '" stroke-width="3"/><rect x="38" y="52" width="10" height="14" rx="2" fill="' + INK + '"/>' +
+        '<circle cx="44" cy="106" r="6" fill="' + INK + '"/><circle cx="72" cy="106" r="6" fill="' + INK + '"/>' +
+        '<circle class="sc-puff" cx="43" cy="40" r="7" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
+        '<circle class="sc-puff sc-puff-2" cx="43" cy="40" r="5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' + cars + '</g>';
+    },
+    // colour & animate: paint drops onto the friend, then the friend waves
+    'color-filling': function () {
+      return [CORAL, SUN, GRAPE].map(function (c, i) { return '<circle cx="34" cy="' + (36 + i * 30) + '" r="11" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>'; }).join('') +
+        '<g class="sc-brush"><path d="M0 0 L22 -22" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/><path d="M-6 6 L2 -2" stroke="' + GRAPE + '" stroke-width="9" stroke-linecap="round"/></g>' +
+        fig(150, 120, '#fff', 'sc-paint sc-wave', 1.35);
+    },
+    // story: a film strip of scenes slides past
+    'story-studio': function () {
+      var f = '', holes = '';
+      for (var i = 0; i < 6; i++) {
+        var x = 10 + i * 76;
+        f += '<rect x="' + x + '" y="34" width="66" height="62" rx="6" fill="' + [SKY, SUN, CORAL, SKY, SUN, CORAL][i] + '" stroke="' + INK + '" stroke-width="3"/>' + fig(x + 33, 92, '#fff', i % 3 === 1 ? 'sc-wave' : '', 0.62);
+      }
+      for (var j = 0; j < 28; j++) holes += '<rect x="' + (6 + j * 17) + '" y="20" width="9" height="7" rx="2" fill="#fff"/><rect x="' + (6 + j * 17) + '" y="104" width="9" height="7" rx="2" fill="#fff"/>';
+      return '<g class="sc-strip"><rect x="0" y="14" width="480" height="104" fill="' + INK + '"/>' + holes + f + '</g>';
+    },
+    // fixer: a wrong joint is dragged back into place
+    'fixer': function () {
+      return fig(110, 120, SKY, 'sc-fix', 1.35) +
+        '<g class="sc-joints"><circle cx="110" cy="77" r="4" fill="' + GRASS + '" stroke="' + INK + '" stroke-width="2"/><circle cx="96" cy="85" r="4" fill="' + GRASS + '" stroke="' + INK + '" stroke-width="2"/></g>' +
+        '<circle class="sc-joint-fix" cx="134" cy="101" r="5" fill="' + CORAL + '" stroke="' + INK + '" stroke-width="2"/>' +
+        '<g class="sc-hand"><path d="M0 0 L0 18 L5 13 L9 22 L13 20 L9 12 L16 12 Z" fill="#fff" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/></g>';
+    }
+  };
+  /* class tiles: three classroom scenes that rotate across the class picker */
+  // friends waving under party bunting
+  SCENES['class-0'] = function () {
+    var flags = '';
+    for (var i = 0; i < 9; i++) {
+      var x = 12 + i * 26, y = 18 + Math.sin(i / 8 * Math.PI) * 10;
+      flags += '<path class="sc-flag" style="animation-delay:' + (i * 0.12) + 's" d="M' + x + ' ' + y + ' L' + (x + 18) + ' ' + y + ' L' + (x + 9) + ' ' + (y + 18) + ' Z" fill="' + [CORAL, SKY, GRASS, GRAPE, ORANGE][i % 5] + '" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>';
+    }
+    return '<path d="M4 16 Q120 42 236 16" stroke="' + INK + '" stroke-width="2.5" fill="none"/>' + flags +
+      [70, 120, 170].map(function (x, i) { return '<g class="sc-bob" style="animation-delay:' + (i * 0.25) + 's">' + fig(x, 126, [CORAL, GRAPE, SKY][i], 'sc-wave', 0.95) + '</g>'; }).join('');
+  };
+  // friends in front of the class blackboard
+  SCENES['class-1'] = function () {
+    return '<rect x="56" y="12" width="128" height="62" rx="8" fill="#2F5D50" stroke="' + INK + '" stroke-width="3"/>' +
+      '<text x="120" y="52" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="600" font-size="24" fill="#fff" class="sc-chalk">A B C</text>' +
+      '<path class="sc-chalk-line" d="M78 62 H162" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="84" />' +
+      [62, 120, 178].map(function (x, i) { return '<g class="sc-bob" style="animation-delay:' + (i * 0.3) + 's">' + fig(x, 128, [SUN, CORAL, GRASS][i], i === 1 ? 'sc-wave' : '', 0.8) + '</g>'; }).join('');
+  };
+  // friends jumping with balloons
+  SCENES['class-2'] = function () {
+    return [64, 120, 176].map(function (x, i) {
+      var c = [GRAPE, SUN, SKY][i];
+      return '<g class="sc-jump" style="animation-delay:' + (i * 0.35) + 's">' +
+        '<path d="M' + (x + 15) + ' 94 Q' + (x + 24) + ' 66 ' + (x + 22) + ' 46" stroke="' + INK + '" stroke-width="2" fill="none"/>' +
+        '<ellipse cx="' + (x + 22) + '" cy="32" rx="13" ry="16" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>' +
+        fig(x, 126, [CORAL, GRASS, ORANGE][i], '', 0.85) + '</g>';
+    }).join('');
+  };
+  window.evScene = function (id) {
+    var make = SCENES[id];
+    if (!make) return '';
+    return '<svg class="ev-scene sc-' + id + '" viewBox="0 0 240 140" role="img" aria-hidden="true">' + make() + '</svg>';
+  };
+  // static pages mark a spot with data-ev-scene="activity-id"
+  function fillScenes(node) {
+    if (!(node instanceof Element)) return;
+    [].slice.call(node.matches('[data-ev-scene]') ? [node] : node.querySelectorAll('[data-ev-scene]')).forEach(function (el) {
+      if (!el.firstElementChild) el.innerHTML = window.evScene(el.getAttribute('data-ev-scene'));
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    fillScenes(document.body);
+    new MutationObserver(function (r) { r.forEach(function (x) { x.addedNodes.forEach(fillScenes); }); }).observe(document.body, { childList: true, subtree: true });
+  });
 
   /* ---------- no copying, no dragging things off the page ---------- */
   function editable(t) { return t && t.closest && t.closest(EDIT); }

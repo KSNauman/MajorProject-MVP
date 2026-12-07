@@ -14,6 +14,7 @@
    Every rule is scoped under html.ev so it outranks the apps' own CSS.
    ===================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap');
 
 /* ---------- tokens ---------- */
 html.ev{
@@ -480,3 +481,229 @@ html.ev .ev-entry-main .ev-entry-emoji{color:#fff}
 html.ev .ev-entry-plain .ev-entry-emoji{color:#111}
 html.ev .ev-entry-emoji svg{display:block}
 html.ev .welcome-hero-avatar{font-family:var(--ev-font);background:var(--ev-fg)!important;color:var(--ev-bg)!important}
+
+/* lists inside bordered panels need side padding (parent + teacher dashboards) */
+html.ev .list-group{padding:2px 18px!important;overflow:hidden}
+
+/* =====================================================================
+   KIDS LAYER — child-facing screens only (html.ev-kids):
+   class/avatar pickers, student home, Activity Center + games, Story Studio.
+   Bright colour, rounded type, chunky cartoon outlines with an offset shadow,
+   bouncy motion, and the family's own drawings instead of icons.
+   ===================================================================== */
+html.ev.ev-kids{
+  --kid-ink:#1F1A3A; --kid-paper:#FFFFFF; --kid-line:#1F1A3A;
+  --kid-sun:#FFC93C; --kid-coral:#FF6B6B; --kid-sky:#3EC1F3; --kid-grass:#4CD07D; --kid-grape:#9B6BFF; --kid-orange:#FF9248;
+  --kid-font:'Fredoka','Nunito',system-ui,sans-serif; --kid-body:'Nunito',system-ui,sans-serif;
+  --kid-pop:cubic-bezier(.34,1.56,.64,1);
+}
+html.ev.ev-kids[data-theme="dark"]{--kid-paper:#1E1A36;--kid-line:#F4F1FF}
+html.ev.ev-kids body{font-family:var(--kid-body);font-size:15px}
+html.ev.ev-kids :is(h1,h2,h3,h4,.title-main,.page-title,.modal-title,.activity-card-title,.column-header,.palette-title,.stage-header,.nav-brand,.portal-header h1){font-family:var(--kid-font)!important;font-weight:600;letter-spacing:-.01em!important}
+html.ev.ev-kids .title-main{font-size:clamp(34px,4.4vw,54px)!important;line-height:1.05}
+html.ev.ev-kids .page-title{font-size:clamp(28px,3.2vw,42px)!important}
+/* kids don't hover: show short descriptions plainly */
+html.ev.ev-kids :is(.ev-act,.ev-entry) .activity-card-desc{max-height:none!important;opacity:1!important;-webkit-line-clamp:2!important;margin:0!important}
+html.ev.ev-kids :is(.ev-hero .subtitle-main,.game-header p,.activity-card-desc,.activity-card-subtitle){font-size:14px!important;-webkit-line-clamp:2}
+/* section marker becomes a sticker */
+html.ev.ev-kids .section-title{display:inline-flex!important;width:auto;padding:8px 16px!important;border:3px solid var(--kid-line)!important;border-radius:999px;background:var(--kid-sun);color:#1F1A3A!important;font:600 13px/1 var(--kid-font)!important;letter-spacing:.04em!important;box-shadow:3px 3px 0 var(--kid-line);transform:rotate(-2deg)}
+html.ev.ev-kids .section-title::before{display:none}
+html.ev.ev-kids .ev-hero.center .section-title{margin-left:auto;margin-right:auto}
+
+/* chunky cartoon surfaces */
+html.ev.ev-kids :is(.panel,.entry-card,.activity-card,.stat-card,.character-card,.welcome-hero,.avatar-card,.class-button,.score-card,.video-container,.alert-banner,.matching-board,.panel-card,.scatter-card,.drawing-card,.board-card,.tray-card,.tile-tray,.train-track,.detective-panel,.game-header,.log-container){
+  background:var(--kid-paper)!important;border:3px solid var(--kid-line)!important;border-radius:26px!important;box-shadow:6px 6px 0 var(--kid-line)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.ev.ev-kids :is(.portal-header,.game-navbar,.fixer-navbar){background:var(--kid-paper)!important;border:3px solid var(--kid-line)!important;box-shadow:4px 4px 0 var(--kid-line)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.ev.ev-kids :is(.activity-card,.entry-card,.character-card,.class-button,.avatar-card){transition:transform .45s var(--kid-pop),box-shadow .3s,background-color .3s}
+html.ev.ev-kids :is(.activity-card,.entry-card,.character-card,.class-button,.avatar-card):hover{transform:translate(-3px,-5px) rotate(-1deg);box-shadow:10px 12px 0 var(--kid-line)!important}
+html.ev.ev-kids :is(.activity-card,.entry-card,.class-button,.avatar-card):active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--kid-line)!important}
+/* the purple corner card fill takes each card's colour */
+html.ev.ev-kids .ev-cc1:before,html.ev.ev-kids .ev-cc1 .ev-cc-corner{background:var(--tile,var(--kid-grape))}
+
+/* chunky buttons: colour fill, ink outline, press-down */
+html.ev.ev-kids :is(.btn,.btn-fun,.btn-massive,.btn-large,.btn-draw,.btn-fix,.filter-chip,.tab-button,.preset-chip,.grid-toggle-btn,.motion-btn,.num-btn,.animate-big-btn,.ev-form-submit):not(:disabled){
+  font-family:var(--kid-font)!important;font-weight:600!important;border:3px solid var(--kid-line)!important;border-radius:18px!important;box-shadow:4px 4px 0 var(--kid-line)!important;
+  transition:transform .3s var(--kid-pop),box-shadow .2s,background-color .25s,color .25s!important}
+html.ev.ev-kids :is(.btn,.btn-fun,.btn-large,.btn-draw,.btn-fix,.filter-chip,.preset-chip,.grid-toggle-btn,.motion-btn,.num-btn,.animate-big-btn):hover:not(:disabled){transform:translate(-2px,-3px)!important;box-shadow:6px 7px 0 var(--kid-line)!important}
+html.ev.ev-kids :is(.btn,.btn-fun,.btn-large,.btn-draw,.btn-fix,.filter-chip,.preset-chip,.grid-toggle-btn,.motion-btn,.num-btn,.animate-big-btn):active:not(:disabled){transform:translate(3px,3px)!important;box-shadow:1px 1px 0 var(--kid-line)!important}
+html.ev.ev-kids :is(.btn.btn-primary,.btn-large,.animate-big-btn,.btn.btn-success):not(:disabled){background:var(--kid-sun)!important;color:#1F1A3A!important}
+html.ev.ev-kids :is(.btn.btn-primary,.btn-large,.animate-big-btn,.btn.btn-success):hover:not(:disabled){background:var(--kid-coral)!important;color:#fff!important}
+html.ev.ev-kids :is(.btn.btn-secondary,.btn-draw,.btn-fix,.filter-chip,.preset-chip,.grid-toggle-btn,.motion-btn,.num-btn):not(:disabled){background:var(--kid-paper)!important;color:var(--ev-fg)!important}
+html.ev.ev-kids :is(.btn.btn-secondary,.btn-draw,.btn-fix,.filter-chip,.preset-chip,.grid-toggle-btn,.motion-btn,.num-btn):hover:not(:disabled){background:var(--kid-sky)!important;color:#1F1A3A!important}
+html.ev.ev-kids :is(.filter-chip.active,.preset-chip.active,.grid-toggle-btn.active,.motion-btn.selected){background:var(--kid-grape)!important;color:#fff!important}
+html.ev.ev-kids .btn-fun{background:var(--kid-grape)!important;color:#fff!important}
+html.ev.ev-kids .btn.btn-danger:not(:disabled){background:var(--kid-coral)!important;color:#fff!important}
+html.ev.ev-kids .num-btn.correct{background:var(--kid-grass)!important;color:#1F1A3A!important}
+html.ev.ev-kids .num-btn.wrong{background:var(--kid-coral)!important;color:#fff!important}
+html.ev.ev-kids .ev-list{background:transparent;border:0;box-shadow:none;gap:10px;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.ev.ev-kids .ev-list .ev-list-item::before{display:none}
+html.ev.ev-kids .category-filters.ev-list{display:flex;flex-wrap:wrap}
+/* Mubashir fill keeps its look, gets the chunky outline */
+html.ev.ev-kids .ev-make:not(:disabled){border:3px solid var(--kid-line)!important;box-shadow:5px 5px 0 var(--kid-line)!important;border-radius:22px!important}
+
+/* rotating tile colours */
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+1){--tile:var(--kid-sun)}
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+2){--tile:var(--kid-sky)}
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+3){--tile:var(--kid-coral)}
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+4){--tile:var(--kid-grass)}
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+5){--tile:var(--kid-grape)}
+html.ev.ev-kids :is(.class-grid,.avatar-grid,.activity-grid,.activities-grid,.ev-studio-grid,.character-list) > :nth-child(6n+6){--tile:var(--kid-orange)}
+
+/* the family's drawings as art */
+.ev-art{display:block;background:center/contain no-repeat}
+.ev-art-0{background-image:url(kids/rahim-wave.webp)}
+.ev-art-1{background-image:url(kids/red-wave.webp)}
+.ev-art-2{background-image:url(kids/green-opening.webp)}
+.ev-art-3{background-image:url(kids/purple-walk.webp)}
+.ev-art-4{background-image:url(kids/red-dab.webp)}
+.ev-art-5{background-image:url(kids/rahim-jump.webp)}
+
+/* class picker: big coloured tiles with a dancing character */
+html.ev.ev-kids .class-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px;max-width:920px;margin:8px auto 0}
+html.ev.ev-kids .class-button{display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:0!important;overflow:hidden;background:var(--kid-paper)!important;color:var(--ev-fg)!important;font:600 20px/1.2 var(--kid-font)!important}
+html.ev.ev-kids .class-button:hover{background:var(--kid-paper)!important;color:var(--ev-fg)!important}
+html.ev.ev-kids .class-button .ev-art{height:150px;background-color:var(--tile);border-bottom:3px solid var(--kid-line);background-size:auto 88%;background-position:center 85%;transition:background-size .5s var(--kid-pop)}
+html.ev.ev-kids .class-button:hover .ev-art{background-size:auto 100%}
+html.ev.ev-kids .class-button .ev-class-name{display:block;padding:16px 14px 18px;text-align:center}
+html.ev.ev-kids .class-button .ev-class-go{display:inline-block;margin-top:6px;padding:4px 12px;border:2px solid var(--kid-line);border-radius:999px;background:var(--tile);color:#1F1A3A;font-size:13px}
+
+/* avatar picker */
+html.ev.ev-kids .avatar-grid{gap:22px}
+html.ev.ev-kids .avatar-card{background:var(--kid-paper)!important;color:var(--ev-fg)!important;padding:18px 16px 14px!important;min-width:150px}
+html.ev.ev-kids .avatar-card:hover,html.ev.ev-kids .avatar-card.selected{background:var(--tile)!important;color:#1F1A3A!important}
+html.ev.ev-kids .avatar-card .avatar-img{border:3px solid var(--kid-line);border-radius:50%;background:var(--tile)!important;width:96px;height:96px;transition:transform .45s var(--kid-pop)}
+html.ev.ev-kids .avatar-card:hover .avatar-img{transform:scale(1.08) rotate(-6deg)}
+html.ev.ev-kids .avatar-name{font:600 16px/1.2 var(--kid-font)!important;margin-top:10px}
+
+/* student home */
+html.ev.ev-kids .welcome-hero{position:relative;overflow:hidden;background:var(--kid-sun)!important;color:#1F1A3A!important;padding:26px 180px 26px 26px!important;min-height:150px}
+html.ev.ev-kids .welcome-hero h2{font-size:clamp(24px,2.6vw,34px)!important;color:#1F1A3A!important}
+html.ev.ev-kids .welcome-hero .ev-art{position:absolute;right:16px;bottom:-6px;width:150px;height:150px}
+html.ev.ev-kids .welcome-hero-avatar{border:3px solid var(--kid-line)!important;width:72px!important;height:72px!important;background:#fff!important;color:#1F1A3A!important}
+html.ev.ev-kids .activity-grid .activity-card{padding:0!important;overflow:hidden}
+html.ev.ev-kids .activity-grid .activity-card .ev-art{height:120px;background-color:var(--tile);border-bottom:3px solid var(--kid-line);background-size:auto 86%;background-position:center 90%}
+html.ev.ev-kids .activity-grid .activity-card > :not(.ev-art){padding:0 16px}
+html.ev.ev-kids .activity-grid .activity-card > :last-child{padding-bottom:16px}
+html.ev.ev-kids .activity-grid .activity-card .activity-card-title{margin-top:14px}
+html.ev.ev-kids .activity-card.completed{border-color:var(--kid-line)!important}
+html.ev.ev-kids .badge-green{background:var(--kid-grass)!important;color:#1F1A3A!important;border:2px solid var(--kid-line)!important}
+
+/* one loader for children: a jumping drawing + the alexruix bar + a plain message */
+.ev-kid-loader{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0;text-align:center}
+.ev-kid-loader .ev-art{width:120px;height:120px;animation:ev-kid-bob 1.2s ease-in-out infinite}
+.ev-kid-loader p{margin:0;font:600 17px/1.3 var(--kid-font,inherit);color:var(--ev-fg)}
+@keyframes ev-kid-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+html.ev.ev-kids .ev-skel{display:none}
+html.ev:not(.ev-kids) .ev-kid-loader.only-kids{display:none}
+html.ev.ev-kids .log-container{align-items:center}
+html.ev.ev-kids #log-console{font:600 16px/1.3 var(--kid-font)!important;color:var(--ev-fg)!important;animation:none!important}
+html.ev.ev-kids #log-console i{display:none}
+
+/* bouncy entrance for kids instead of the Alien slide */
+@keyframes ev-pop{0%{opacity:0;transform:translateY(30px) scale(.92)}70%{opacity:1}100%{opacity:1;transform:none}}
+html.ev.ev-kids .ev-up{animation:ev-pop .7s var(--kid-pop) both;animation-delay:var(--d,0s)}
+html.ev.ev-kids .ev-rise{animation:ev-pop .6s var(--kid-pop) both;animation-delay:var(--d,0s)}
+/* paper surfaces stay paper in kids mode; inner tiles get a soft outline */
+html.ev.ev-kids :is(.humanoid-item,.placeholder-slot,.train-slot,.scatter-item,.field-humanoid-card){border-width:3px!important;border-radius:18px}
+html.ev.ev-kids .class-grid{grid-template-columns:repeat(auto-fit,minmax(200px,240px))!important;justify-content:center}
+html.ev.ev-kids .ev-wipe{font-family:var(--kid-font);font-weight:600;border:3px solid var(--kid-line)!important;border-radius:18px;background:var(--kid-paper);color:var(--ev-fg);box-shadow:4px 4px 0 var(--kid-line);padding:12px 16px}
+html.ev.ev-kids .ev-wipe:after{background-color:var(--kid-sky)}
+html.ev.ev-kids .ev-wipe span:last-child{color:#1F1A3A}
+html.ev.ev-kids .activity-grid .activity-card .ev-art{width:100%;align-self:stretch;flex:none}
+html.ev.ev-kids .ev-shine{background:linear-gradient(to right,#fff 0,#FFE58A 10%,#fff 20%);-webkit-background-clip:text;background-clip:text;font-weight:600}
+html.ev.ev-kids :is(.filter-chip,.preset-chip,.grid-toggle-btn,.motion-btn):is(.active,.selected):not(:disabled){background:var(--kid-grape)!important;color:#fff!important}
+
+/* =====================================================================
+   Activity scenes (ev-system.js window.evScene): each card shows what the
+   activity is about with a small looping animation instead of a picture.
+   ===================================================================== */
+.ev-scene{display:block;width:100%;height:100%}
+.ev-scene *{transform-box:fill-box}
+.ev-scene-box{display:block;width:100%;background:var(--tile,#FFC93C);border-bottom:3px solid var(--kid-line,#1F1A3A)}
+.ev-scene .sc-arm-r{transform-origin:0% 0%}
+.ev-scene .sc-arm-l{transform-origin:100% 0%}
+.sc-wave .sc-arm-r{animation:sc-wave 1.2s ease-in-out infinite}
+@keyframes sc-wave{0%,100%{transform:rotate(-100deg)}50%{transform:rotate(-140deg)}}
+
+/* count */
+.sc-objects-counting .sc-pop{transform-origin:50% 100%;animation:sc-pop 4.5s var(--kid-pop,cubic-bezier(.34,1.56,.64,1)) infinite both}
+@keyframes sc-pop{0%{opacity:0;transform:scale(0)}10%{opacity:1;transform:scale(1.12)}16%,82%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.85)}}
+
+/* match */
+.sc-color-matcher .sc-walk{animation:sc-walk 5s ease-in-out infinite}
+@keyframes sc-walk{0%,10%{transform:translateX(0)}20%{transform:translate(30px,-4px)}30%{transform:translate(64px,0)}40%{transform:translate(98px,-4px)}48%,88%{transform:translate(129px,0)}55%{transform:translate(129px,-10px)}62%{transform:translate(129px,0)}96%,100%{transform:translate(129px,0);opacity:0}}
+.sc-color-matcher .sc-tint .sc-shirt{animation:sc-tint 5s ease infinite}
+@keyframes sc-tint{0%,46%{fill:#C9C5D6}52%,100%{fill:#FF6B6B}}
+
+/* spot */
+.sc-shape-spotter .sc-lens{animation:sc-lens 5s ease-in-out infinite}
+@keyframes sc-lens{0%{transform:translate(18px,80px)}18%,24%{transform:translate(40px,80px)}40%,46%{transform:translate(95px,80px)}62%,92%{transform:translate(150px,80px)}100%{transform:translate(18px,80px)}}
+.sc-shape-spotter .sc-ring{transform-origin:50% 50%;opacity:0;animation:sc-ring 5s ease-out infinite}
+@keyframes sc-ring{0%,64%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1)}86%{opacity:0;transform:scale(1.35)}100%{opacity:0}}
+.sc-shape-spotter .sc-found .sc-body{animation:sc-hop 5s ease-in-out infinite}
+@keyframes sc-hop{0%,66%,84%,100%{transform:translateY(0)}72%{transform:translateY(-12px)}78%{transform:translateY(0)}81%{transform:translateY(-5px)}}
+
+/* jigsaw */
+.sc-puzzle-builder .sc-piece{transform-origin:50% 50%;animation:sc-piece 5s var(--kid-pop,cubic-bezier(.34,1.56,.64,1)) infinite both}
+.sc-puzzle-builder .sc-piece-0{--fx:-60px;--fy:-12px;--fr:-25deg}
+.sc-puzzle-builder .sc-piece-1{--fx:62px;--fy:-14px;--fr:20deg}
+.sc-puzzle-builder .sc-piece-2{--fx:-62px;--fy:16px;--fr:18deg}
+.sc-puzzle-builder .sc-piece-3{--fx:60px;--fy:14px;--fr:-22deg}
+@keyframes sc-piece{0%{transform:translate(var(--fx),var(--fy)) rotate(var(--fr));opacity:0}6%{opacity:1}22%,90%{transform:none;opacity:1}100%{opacity:0}}
+.sc-puzzle-builder .sc-reveal{transform-origin:50% 100%;animation:sc-reveal 5s var(--kid-pop,cubic-bezier(.34,1.56,.64,1)) infinite both}
+@keyframes sc-reveal{0%,40%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1.1)}56%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}
+
+/* train */
+.sc-number-sequencing .sc-car{animation:sc-car 5s ease-out infinite both}
+@keyframes sc-car{0%{transform:translateX(160px);opacity:0}8%{opacity:1}22%,90%{transform:none;opacity:1}100%{opacity:0}}
+.sc-number-sequencing .sc-train{animation:sc-chug 5s ease-in-out infinite}
+@keyframes sc-chug{0%,45%{transform:none}60%{transform:translateX(8px)}75%{transform:translateX(0)}90%{transform:translateX(8px)}100%{transform:none}}
+.sc-number-sequencing .sc-puff{transform-origin:50% 50%;animation:sc-puff 1.6s ease-out infinite}
+.sc-number-sequencing .sc-puff-2{animation-delay:.8s}
+@keyframes sc-puff{0%{opacity:0;transform:translate(0,8px) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translate(-14px,-22px) scale(1.4)}}
+
+/* colour & animate */
+.sc-color-filling .sc-brush{animation:sc-brush 5s ease-in-out infinite}
+@keyframes sc-brush{0%{transform:translate(46px,60px)}15%{transform:translate(46px,96px)}22%{transform:translate(46px,96px) rotate(-10deg)}40%,48%{transform:translate(160px,96px)}44%{transform:translate(156px,92px)}60%,100%{transform:translate(220px,40px);opacity:0}}
+.sc-color-filling .sc-paint .sc-shirt{animation:sc-paint 5s ease infinite}
+@keyframes sc-paint{0%,40%{fill:#fff}48%,94%{fill:#9B6BFF}100%{fill:#fff}}
+.sc-color-filling .sc-paint .sc-arm-r{animation:sc-paint-wave 5s ease-in-out infinite}
+@keyframes sc-paint-wave{0%,52%{transform:none}60%,76%{transform:rotate(-120deg)}68%,84%{transform:rotate(-90deg)}92%,100%{transform:none}}
+
+/* story */
+.sc-story-studio .sc-strip{animation:sc-strip 6s linear infinite}
+@keyframes sc-strip{to{transform:translateX(-228px)}}
+
+/* fixer */
+.sc-fixer .sc-fix .sc-arm-r{animation:sc-fix-arm 5s ease-in-out infinite}
+@keyframes sc-fix-arm{0%,20%{transform:rotate(50deg)}50%,92%{transform:none}100%{transform:rotate(50deg)}}
+.sc-fixer .sc-joint-fix{animation:sc-joint 5s ease-in-out infinite}
+@keyframes sc-joint{0%,20%{transform:translate(-14px,16px);fill:#FF6B6B}50%{transform:none;fill:#FF6B6B}56%,92%{transform:none;fill:#4CD07D}100%{transform:translate(-14px,16px);fill:#FF6B6B}}
+.sc-fixer .sc-hand{animation:sc-hand 5s ease-in-out infinite}
+@keyframes sc-hand{0%{transform:translate(190px,135px)}18%,20%{transform:translate(120px,117px)}50%{transform:translate(134px,101px)}62%,100%{transform:translate(200px,40px);opacity:0}}
+
+/* placements */
+html.ev .ev-scene-box{height:128px}
+html.ev .ev-act-media .ev-scene-box{position:absolute;inset:0;height:auto;border:0}
+html.ev .ev-act-media.has-scene img{display:none}
+html.ev.ev-kids .activity-grid .activity-card .ev-scene-box{width:100%;align-self:stretch;flex:none;height:128px}
+html.ev.ev-kids .ev-act-media.has-scene{border:3px solid var(--kid-line);border-radius:18px}
+
+/* class scenes */
+.ev-scene .sc-bob{animation:sc-bob 2.4s ease-in-out infinite}
+@keyframes sc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ev-scene .sc-flag{transform-origin:50% 0%;animation:sc-flag 2s ease-in-out infinite}
+@keyframes sc-flag{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.ev-scene .sc-jump{animation:sc-jump 1.6s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes sc-jump{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-16px)}}
+.ev-scene .sc-chalk-line{animation:sc-chalk 3s ease-in-out infinite}
+@keyframes sc-chalk{0%{stroke-dashoffset:84}50%,100%{stroke-dashoffset:0}}
+html.ev.ev-kids .class-button .ev-scene-box{height:150px;width:100%;flex:none;border-bottom:3px solid var(--kid-line)}
+
+/* Story Studio: Draw / Fix shrink to round icons; the name slides out on hover or keyboard focus */
+html.ev .char-actions{gap:8px;align-items:center}
+html.ev .char-actions :is(.btn-draw,.btn-fix){min-width:44px;height:44px;padding:0 13px!important;gap:0!important;justify-content:center;overflow:hidden;white-space:nowrap;transition:gap .35s var(--ev-ease),padding .35s var(--ev-ease),background-color .25s,color .25s,transform .3s,box-shadow .2s!important}
+html.ev .char-actions :is(.btn-draw,.btn-fix) i{font-size:15px;flex:none}
+html.ev .char-actions :is(.btn-draw,.btn-fix) .ev-roll{max-width:0;opacity:0;transition:max-width .4s var(--ev-ease),opacity .25s}
+html.ev .char-actions :is(.btn-draw,.btn-fix):is(:hover,:focus-visible,:focus-within){gap:8px!important;padding:0 16px!important}
+html.ev .char-actions :is(.btn-draw,.btn-fix):is(:hover,:focus-visible,:focus-within) .ev-roll{max-width:4em;opacity:1}

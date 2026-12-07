@@ -24,6 +24,10 @@ const PageHead = ({ label, children }) => (
 const Skeleton = ({ label }) => (
   <div role="status" style={{ marginTop: 40 }}>
     <div className="ev-skel" aria-hidden="true"><div className="ev-skel-wrap"><div className="ev-skel-circle" /><div className="ev-skel-line-1" /><div className="ev-skel-line-2" /><div className="ev-skel-line-3" /><div className="ev-skel-line-4" /></div></div>
+    <div className="ev-kid-loader only-kids" aria-hidden="true">
+      <span className="ev-art ev-art-5"></span>
+      <div className="ev-load"><span className="ev-load-text">loading</span><span className="ev-load-bar"></span></div>
+    </div>
     <p className="text-center" style={{ color: 'var(--text-muted)' }}>{label}</p>
   </div>
 );
@@ -49,6 +53,12 @@ function App() {
   const [user, setUser] = useState(JSON.parse(localStorage.getItem('user') || 'null'));
   const [view, setView] = useState('LANDING'); // LANDING, TEACHER_LOGIN, STUDENT_CLASS, STUDENT_SELECT
   const [loginError, setLoginError] = useState('');
+
+  // child-facing screens use the playful kids layer; adult screens stay formal
+  const kidView = (token && user?.role === 'STUDENT') || view === 'STUDENT_CLASS' || view === 'STUDENT_SELECT';
+  useEffect(() => {
+    document.documentElement.classList.toggle('ev-kids', !!kidView);
+  }, [kidView]);
 
   const login = async (username, password) => {
     logger.newCorrelationId();
@@ -263,11 +273,12 @@ function StudentClassSelect({ onClassSelect, onBack }) {
       <div style={{ textAlign: 'left', marginBottom: '8px' }}>
         <BackButton onClick={onBack}>Back to home</BackButton>
       </div>
-      <PageHead label="Step 1 of 2">Choose your class</PageHead>
+      <PageHead label="Step 1 of 2">Which class are you in?</PageHead>
       <div className="class-grid" style={{ marginTop: '24px' }}>
-        {classes.map(c => (
+        {classes.map((c, i) => (
           <button key={c.id} onClick={() => onClassSelect(c)} className="class-button">
-                        <span>{c.name}</span>
+            <span className="ev-scene-box" data-ev-scene={`class-${i % 3}`} aria-hidden="true"></span>
+            <span className="ev-class-name">{c.name}<br /><span className="ev-class-go">Let's go</span></span>
           </button>
         ))}
       </div>
@@ -649,7 +660,13 @@ function AdminDashboard({ token }) {
   const [students, setStudents] = useState([]);
   const [parents, setParents] = useState([]);
   const [classes, setClasses] = useState([]);
+  const [teachers, setTeachers] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  // New class state
+  const [newClassName, setNewClassName] = useState('');
+  const [newClassTeacherId, setNewClassTeacherId] = useState('');
+  const [creatingClass, setCreatingClass] = useState(false);
 
   // Bulk state
   const [bulkText, setBulkText] = useState('Maya Sharma, Sunita Sharma\nAarav Patel, Rajesh Patel\nLiam Davis, Robert Davis');
@@ -672,6 +689,10 @@ function AdminDashboard({ token }) {
         apiFetch(`${API_URL}/admin/parents`, { headers: fetchHeaders }),
         apiFetch(`${API_URL}/admin/classes`, { headers: fetchHeaders })
       ]);
+      // loaded on its own so an older API without this route can't break the console
+      apiFetch(`${API_URL}/admin/teachers`, { headers: fetchHeaders })
+        .then(r => r.json()).then(list => setTeachers(Array.isArray(list) ? list : []))
+        .catch(() => setTeachers([]));
       setStats(await overviewRes.json());
       setStudents(await studentsRes.json() || []);
       setParents(await parentsRes.json() || []);
@@ -738,6 +759,26 @@ function AdminDashboard({ token }) {
       await apiFetch(`${API_URL}/admin/classes/${id}`, { method: 'DELETE', headers: fetchHeaders });
       loadAll();
     } catch(e) { alert(e.message); }
+  };
+
+  const createClass = async () => {
+    const name = newClassName.trim();
+    if (!name) return;
+    setCreatingClass(true);
+    try {
+      await apiFetch(`${API_URL}/admin/classes`, {
+        method: 'POST',
+        headers: { ...fetchHeaders, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, teacherId: newClassTeacherId || undefined })
+      });
+      setNewClassName('');
+      setNewClassTeacherId('');
+      loadAll();
+    } catch(e) {
+      alert(e.message);
+    } finally {
+      setCreatingClass(false);
+    }
   };
 
   const unlinkParent = async (parentId, childId) => {
@@ -1065,6 +1106,23 @@ function AdminDashboard({ token }) {
       {tab === 'CLASSES' && (
         <section className="panel">
           <h3 className="section-title">Classes</h3>
+          <div className="flex-row" style={{ gap: '12px', alignItems: 'flex-end', flexWrap: 'wrap', marginBottom: '20px' }}>
+            <div style={{ flex: 2, minWidth: '220px' }}>
+              <label htmlFor="admin-new-class" style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-main)', display: 'block', marginBottom: '4px' }}>New class name</label>
+              <input id="admin-new-class" className="input-field" placeholder="e.g. Grade 1 Starlight" value={newClassName}
+                onChange={e => setNewClassName(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') createClass(); }} />
+            </div>
+            <div style={{ flex: 1, minWidth: '200px' }}>
+              <label htmlFor="admin-new-class-teacher" style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-main)', display: 'block', marginBottom: '4px' }}>Teacher (optional)</label>
+              <select id="admin-new-class-teacher" className="input-field" value={newClassTeacherId} onChange={e => setNewClassTeacherId(e.target.value)}>
+                <option value="">-- No teacher yet --</option>
+                {teachers.map(t => <option key={t.id} value={t.id}>{t.displayName || t.username}</option>)}
+              </select>
+            </div>
+            <button onClick={createClass} className="btn btn-primary" disabled={creatingClass || !newClassName.trim()}>
+              {creatingClass ? 'Creating...' : 'Create class'}
+            </button>
+          </div>
           <div className="table-wrapper">
             <table className="data-table">
               <thead>
@@ -1159,11 +1217,12 @@ function StudentDashboard({ token, user }) {
             Welcome back, {user?.displayName || user?.username}!
           </h2>
         </div>
+        <span className="ev-art ev-art-0" aria-hidden="true"></span>
       </div>
       
       <section className="panel">
         <h3 className="section-title text-center" style={{ justifyContent: 'center', marginBottom: '20px' }}>
-          Assigned Activities
+          Today's activities
         </h3>
         {assignments.length === 0 ? (
           <p className="text-center" style={{color: 'var(--text-muted)', fontSize: '1rem', padding: '24px'}}>
@@ -1175,6 +1234,7 @@ function StudentDashboard({ token, user }) {
               const isCompleted = a.results && a.results.some(r => r.status === 'COMPLETED');
               return (
                 <div key={a.id} className={`activity-card ${isCompleted ? 'completed' : ''}`}>
+                  <span className="ev-scene-box" data-ev-scene={a.appId} aria-hidden="true"></span>
                   <div style={{ width: '100%', marginBottom: '14px' }}>
                     <div className="activity-card-title">{a.title}</div>
                     <div className="activity-card-subtitle">{a.application.name} · {a.class.name}</div>

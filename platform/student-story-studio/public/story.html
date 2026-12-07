@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ev-kids">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,7 +52,7 @@
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-rahim" accept="image/*" style="display: none;" onchange="handleFileSelect('rahim')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -72,7 +72,7 @@
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-sister" accept="image/*" style="display: none;" onchange="handleFileSelect('sister')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -92,7 +92,7 @@
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-mother" accept="image/*" style="display: none;" onchange="handleFileSelect('mother')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -112,7 +112,7 @@
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-father" accept="image/*" style="display: none;" onchange="handleFileSelect('father')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -132,7 +132,7 @@
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-grandma" accept="image/*" style="display: none;" onchange="handleFileSelect('grandma')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -152,7 +152,7 @@
                     </div>
                 </div>
                 <div class="char-actions">
-                    <label class="btn btn-draw">
+                    <label class="btn btn-draw" title="Add a drawing" aria-label="Add a drawing">
                         <input type="file" id="file-grandpa" accept="image/*" style="display: none;" onchange="handleFileSelect('grandpa')">
                         <i class="fa-solid fa-pencil"></i> Draw
                     </label>
@@ -183,10 +183,11 @@
         </div>
 
         <div id="log-container" class="log-container" style="display: none;">
-            <div class="ev-dl-wrap" aria-hidden="true">
-                <label class="ev-dl" id="ev-progress"><input type="checkbox" class="ev-dl-input" tabindex="-1" /><span class="ev-dl-circle"><svg class="ev-dl-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 19V5m0 14-4-4m4 4 4-4"></path></svg><div class="ev-dl-square"></div></span><p class="ev-dl-title">Making</p><p class="ev-dl-title">Ready</p></label>
+            <div class="ev-kid-loader" aria-hidden="true">
+                <span class="ev-art ev-art-5"></span>
+                <div class="ev-load"><span class="ev-load-text">making</span><span class="ev-load-bar"></span></div>
             </div>
-            <div id="log-console" class="animate-bounce"><i class="fa-solid fa-wand-magic-sparkles"></i> Getting ready...</div>
+            <div id="log-console" class="animate-bounce"><i class="fa-solid fa-wand-magic-sparkles"></i> Getting your story ready...</div>
         </div>
     </main>
 
@@ -366,7 +367,7 @@
             
             document.getElementById('log-container').style.display = 'block';
             const logConsole = document.getElementById('log-console');
-            logConsole.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Getting ready...';
+            logConsole.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Getting your story ready...';
             
             let es = new EventSource('/api/logs/stream');
             es.onmessage = function(event) {

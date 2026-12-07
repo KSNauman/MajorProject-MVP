@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ev-kids">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -110,7 +110,7 @@
                 card.href = queryString ? `${act.path}${sep}${queryString}` : act.path;
 
                 card.innerHTML = `
-                    <div class="ev-act-media"><img src="/ev/previews/${act.id}.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"></div>
+                    <div class="ev-act-media has-scene"><span class="ev-scene-box" data-ev-scene="${act.id}"></span></div>
                     <div class="activity-card-category">${act.category}</div>
                     <h3 class="activity-card-title">${act.name}</h3>
                     <p class="activity-card-desc">${act.description}</p>
