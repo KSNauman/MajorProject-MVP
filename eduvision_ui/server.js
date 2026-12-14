@@ -11,7 +11,6 @@ const PORT = process.env.PORT || 3000;
 
 const REPO_ROOT = path.resolve(__dirname, '../Actual repo (EDUVISION)/AnimatedDrawings');
 const EXAMPLES_DIR = path.join(REPO_ROOT, 'examples');
-const TORCHSERVE_DIR = path.join(REPO_ROOT, 'torchserve');
 
 const PYTHON_BIN = 'python';
 
@@ -25,8 +24,6 @@ function getSpawnEnv(req) {
     }
     return env;
 }
-
-const TORCHSERVE_BIN = '/home/champion/anaconda3/envs/animated_drawings/bin/torchserve';
 
 // Middleware
 app.use(cors());
@@ -100,47 +97,6 @@ const storage = multer.diskStorage({
     }
 });
 const upload = multer({ storage: storage });
-
-// ==========================================
-// TorchServe Manager
-// ==========================================
-let torchserveProcess = null;
-
-function startTorchServe() {
-    console.log("Ensuring TorchServe is cleanly started...");
-    
-    // First, stop any zombie processes or clear stale lockfiles
-    const stopProcess = spawn(TORCHSERVE_BIN, ['--stop'], { cwd: TORCHSERVE_DIR });
-    
-    stopProcess.on('close', () => {
-        torchserveProcess = spawn(TORCHSERVE_BIN, ['--start', '--ts-config', 'config.local.properties', '--foreground'], {
-            cwd: TORCHSERVE_DIR,
-          env: getSpawnEnv(req)
-      });
-
-    let tsOutput = "";
-
-    torchserveProcess.stdout.on('data', (data) => {
-        const text = data.toString();
-        tsOutput += text;
-        if(text.includes('Model server started')) {
-            console.log("TorchServe is online and ready.");
-        }
-    });
-
-    torchserveProcess.stderr.on('data', (data) => {
-        tsOutput += data.toString();
-    });
-
-    torchserveProcess.on('close', (code) => {
-        if (code === 1 && tsOutput.includes("TorchServe is already running")) {
-            console.log("TorchServe is already running in the background.");
-        } else if (code !== 0) {
-            console.log(`TorchServe process exited with code ${code}. If pose estimation fails, try restarting it manually.`);
-        }
-    });
-    });
-}
 
 // ==========================================
 // API Endpoints
@@ -641,10 +597,9 @@ app.use((req, res, next) => {
     }
 });
 
-// Start Server and TorchServe
+// Start Server
 app.listen(PORT, () => {
     console.log(`EduVision Minimal UI running on http://localhost:${PORT}`);
-    // startTorchServe();
 });
 
 process.on('uncaughtException', (err) => {
