@@ -41,59 +41,40 @@ Portal :5173 ──REST + signed tokens──► Platform API :4000 ──► Po
 
 ---
 
-## Chapters
+## Table of Contents
 
-### [Chapter 1: Deep Learning Pose Estimation (YOLOv8-Pose)](chapter1_yolo_pose.md)
-* How convolutional networks detect objects and regress joint keypoints in a single forward pass.
-* Covers: CSPDarknet backbones, PANet necks, anchor-free heads, OKS loss.
+The 18 files are grouped into four parts, in the order the work happened. Each chapter is unchanged; this page is only the index.
 
-### [Chapter 2: The Dataset and Coordinate System Alignment](chapter2_data_coordinates.md)
-* The coordinate math needed to map dataset labels to downscaled and cropped images.
-* Covers: pixel coordinate space, original vs. cropped dimensions, scale-matching equations.
+| # | Chapter | What it covers |
+|:-:|:---|:---|
+| | **Part I: The AI Model** | |
+| 1 | [Deep Learning Pose Estimation (YOLOv8-Pose)](chapter1_yolo_pose.md) | How a CNN finds a figure and its 17 joints in one pass: CSPDarknet backbone, PANet neck, anchor-free head, OKS loss |
+| 2 | [The Dataset and Coordinate System Alignment](chapter2_data_coordinates.md) | Mapping dataset labels onto resized and cropped images: pixel space and scale-matching equations |
+| 3 | [Deep Learning Training and Performance Mechanics](chapter3_training_mechanics.md) | Transfer learning, dataset splits, learning rates and reading mAP50 |
+| 5 | [Google Colab Training Workflow](chapter5_colab_workflow.md) | Step-by-step cloud workflow used to train `best.pt` |
+| 6 | [Cloud Scaling and Spatial Padding](chapter6_cloud_scaling.md) | How padding augmentation fixed the "same A-pose for every drawing" mode collapse |
+| 7 | [A Failed Training Run and a Temporary Pivot](chapter7_failure_and_pivot.md) | The YOLOv8n-pose mode collapse and the temporary switch to TorchServe (*later superseded* by the retrained `best.pt`, 16 Sep 2026) |
+| 8 | [MediaPipe Web Pose Estimation Failure Log](chapter8_mediapipe_web_failure.md) | Why a photo-trained pose model fails on drawings: the evidence for training our own |
+| | **Part II: Animation and Graphics** | |
+| 4 | [2D Graphics Geometry and Physics Deformations](chapter4_graphics_rendering.md) | Turning a drawing into a moving mesh: marching squares, Delaunay triangulation, barycentric coordinates, ARAP |
+| 9 | [Multi-Scene Story Engine and BVH Import](chapter9_story_engine.md) | The first story engine and adding Mixamo BVH motions (*later superseded* by `compose_story.py`) |
+| | **Part III: Performance** | |
+| 10a | [Performance Metrics](chapter10_performance_metrics.md) | GPU acceleration and the performance architecture |
+| 10b | [GPU Integration](Chapter10_GPU_Integration.md) | Removing TorchServe, the "cold start" problem and the first persistent AI server |
+| 12 | [Engine Optimization and Sealing](chapter12_engine_optimization.md) | Caching the ARAP factorisation and other engine speed-ups |
+| 14 | [The Speed Journey, From 12 Minutes to 50 Seconds](chapter14_speed_journey.md) | Measured stages of speeding up uploads and story building, including rejected experiments |
+| | **Part IV: Platform and Engineering** | |
+| 11 | [Developer Guide](chapter11_developer_guide.md) | How the code is organised and how to work on it |
+| 13 | [Platform Foundation](chapter13_platform_foundation.md) | Database, integrations, student portal, logging and playground UI (phases 2 to 11) |
+| 15 | [Repository Cleanup](chapter15_repository_cleanup.md) | Files removed from the repository, why, and how to restore them |
+| | **Appendix** | |
+| A | [Audit Report](EduVision_Audit_Report.md) | An earlier audit of the project (a snapshot from its date; some findings have since been fixed) |
 
-### [Chapter 3: Deep Learning Training and Performance Mechanics](chapter3_training_mechanics.md)
-* How cloud GPUs train neural networks and how to read training performance.
-* Covers: transfer learning, dataset splits, learning rates, mAP50.
+### Suggested reading paths
 
-### [Chapter 4: 2D Graphics Geometry and Physics Deformations](chapter4_graphics_rendering.md)
-* How a static 2D drawing becomes a moving 2D mesh controlled by a skeleton.
-* Covers: marching squares, Delaunay triangulation, barycentric coordinates, ARAP.
-
-### [Chapter 5: Google Colab Training Workflow](chapter5_colab_workflow.md)
-* Step-by-step cloud workflow for training the custom YOLO pose model.
-
-### [Chapter 6: Cloud Scaling and Spatial Padding](chapter6_cloud_scaling.md)
-* How padding augmentation resolved the model's "same A-pose for every drawing" mode collapse.
-
-### [Chapter 7: A Failed Training Run and a Temporary Pivot](chapter7_failure_and_pivot.md)
-* Log of the YOLOv8n-pose mode collapse and the temporary switch to Meta's TorchServe models. *Later superseded:* the retrained `best.pt` was integrated on 16 September 2026 and TorchServe was removed.
-
-### [Chapter 8: MediaPipe Web Pose Estimation Failure Log](chapter8_mediapipe_web_failure.md)
-* Why Google MediaPipe's photo-trained pose model fails on drawings (evidence for building a custom model).
-
-### [Chapter 9: Multi-Scene Story Engine and BVH Import](chapter9_story_engine.md)
-* The first story engine and how to add Mixamo BVH motions. *Later superseded:* its MoviePy and gTTS video builder was replaced by `compose_story.py` (see the note at the top of the chapter).
-
-### [Chapter 10: Performance Metrics](chapter10_performance_metrics.md) and [GPU Integration](Chapter10_GPU_Integration.md)
-* Removing TorchServe, running the models on the GPU, and the first persistent AI server.
-
-### [Chapter 11: Developer Guide](chapter11_developer_guide.md)
-* How the code is organised and how to work on it.
-
-### [Chapter 12: Engine Optimization and Sealing](chapter12_engine_optimization.md)
-* Caching the ARAP factorisation and other engine speed-ups.
-
-### [Chapter 13: Platform Foundation](chapter13_platform_foundation.md)
-* Database, integrations, student portal, logging and playground UI (phases 2 to 11).
-
-### [Chapter 14: The Speed Journey, From 12 Minutes to 50 Seconds](chapter14_speed_journey.md)
-* Measured stages of speeding up uploads and story building, including the experiments that were rejected.
-
-### [Chapter 15: Repository Cleanup](chapter15_repository_cleanup.md)
-* Every file removed from the repository, why, and how to restore it.
-
-### [Audit Report](EduVision_Audit_Report.md)
-* An earlier audit of the project (a snapshot from its date; some findings have since been fixed).
+- **Examiner / quick overview:** this page → Chapter 1 → Chapter 4 → Chapter 14.
+- **The AI model in depth:** Chapters 1, 2, 3, 5, 6, 7, 8 in order.
+- **Working on the code:** Chapter 11 → Chapter 13 → [`docs/DEVELOPER_WALKTHROUGH.md`](../docs/DEVELOPER_WALKTHROUGH.md).
 
 ---
 
@@ -122,8 +103,4 @@ The full, prioritised list is in [docs/project/06_ADVANTAGES_LIMITATIONS_FUTURE.
 
 ---
 
-*Last updated: October 10, 2026*
-- [Chapter 12: Engine Optimization and Sealing](chapter12_engine_optimization.md)
-- [Chapter 13: Phase 2 to 11 - Platform Foundation, DB Setup, Integrations, Student Portal Redesign, Logging & Playground UI](chapter13_platform_foundation.md)
-- [Chapter 14: The Speed Journey - From 12 Minutes to 50 Seconds](chapter14_speed_journey.md)
-- [Chapter 15: Repository Cleanup](chapter15_repository_cleanup.md)
+*Last updated: December 14, 2026*

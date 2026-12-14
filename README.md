@@ -25,7 +25,7 @@
 Traditional educational software is often fragmented, overly rigid, and friction-heavy for young kids. Children struggle with alphanumeric passwords, teachers are weighed down by administrative account chores, and parents lack visibility into their children's creative achievements.
 
 ### The EduVision Solution
-1. **AI-Driven Creativity (Living Story Studio)**: Children's sketches and humanoid character drawings (such as *Rahim & Family*) are brought to life as animated `.mp4` video stories using cutting-edge Computer Vision (YOLO segmentation, MediaPipe landmark extraction, and Meta's AnimatedDrawings As-Rigid-As-Possible retargeting engine).
+1. **AI-Driven Creativity (Living Story Studio)**: Children's sketches and humanoid character drawings (such as *Rahim & Family*) are brought to life as animated `.mp4` video stories using Computer Vision: a custom-trained YOLOv8-Pose model (`best.pt`) for figure and keypoint detection, a hybrid rembg (U²-Net) + OpenCV mask, and Meta's AnimatedDrawings As-Rigid-As-Possible retargeting engine.
 2. **Engaging Humanoid Activities**: A suite of interactive, curriculum-aligned games (Coloring Studio, Color Matching, Shape Detective, Counting, Jigsaw Puzzle, and Train Builder) designed with kid-first psychology, rich visuals, and Web Audio.
 3. **Passwordless, Child-Friendly Authentication**: Young children never have to remember passwords. They simply pick their classroom and tap their friendly robot avatar to enter.
 4. **Strict Separation of Concerns (Role Architecture)**:
@@ -63,7 +63,7 @@ flowchart TD
 
     subgraph AIStoryTier["AI Engine & Video Pipeline"]
         StoryEngine["🎬 Story Engine Server<br/>(Port 3000)<br/>Node.js Proxy & Job Queue"]
-        PythonAI["🧠 Python AI Story Service<br/>(CUDA / PyTorch)<br/>YOLO + MediaPipe + AnimatedDrawings"]
+        PythonAI["🧠 Python AI Story Service<br/>(CUDA / PyTorch)<br/>YOLOv8-Pose + rembg + AnimatedDrawings"]
     end
 
     ChildBrowser --> Portal
@@ -175,7 +175,7 @@ Major-Project/
 │   ├── ai_server.py                  # PyTorch/CUDA model server
 │   ├── batch_animate.py              # Multi-scene animation compiler
 │   ├── compose_story.py              # Video compositor & audio sync
-│   └── robust_extract_api.py         # YOLO & MediaPipe pose extractor
+│   └── robust_extract_api.py         # YOLOv8-Pose extractor (calls ai_client)
 ├── characters/                       # Character definitions (Rahim, Sister, Parents, Grandparents)
 ├── docs/                             # In-depth architectural & developer guides
 │   ├── ARCHITECTURE.md
@@ -255,7 +255,7 @@ conda activate eduvision
 
 # Install PyTorch with CUDA (or CPU)
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
-pip install opencv-python mediapipe ultralytics pyyaml
+pip install opencv-python ultralytics rembg scikit-image scipy pyyaml
 ```
 
 > [!IMPORTANT]
@@ -309,10 +309,10 @@ The animation engine retargets 2D drawings into rich, expressive character anima
 [Drawing / Sketch]
        │
        ▼
-1. YOLO Segmentation ─────────► Extracts character alpha mask & separates background
+1. YOLOv8-Pose (best.pt) ─────► Finds the figure and its 17 COCO keypoints (mapped to 16 rig joints)
        │
        ▼
-2. MediaPipe Pose ────────────► Identifies 15 key joint coordinates (head, shoulders, elbows, knees)
+2. Hybrid Mask ───────────────► rembg (U²-Net) silhouette + OpenCV pen lines cut the figure out
        │
        ▼
 3. ARAP Mesh Retargeting ─────► Builds 2D triangle mesh & applies As-Rigid-As-Possible deformation
@@ -369,5 +369,5 @@ The test suite covers:
 ## 👥 Authors & Acknowledgements
 - Developed for the **Major Project** initiative.
 - Core Motion Engine powered by [Meta AnimatedDrawings](https://github.com/facebookresearch/AnimatedDrawings).
-- Pose estimation via [Google MediaPipe](https://developers.google.com/mediapipe).
-- Object segmentation via [Ultralytics YOLO](https://github.com/ultralytics/ultralytics).
+- Pose estimation via a custom YOLOv8-Pose model trained with [Ultralytics YOLO](https://github.com/ultralytics/ultralytics).
+- Background removal via [rembg](https://github.com/danielgatis/rembg) (U²-Net).
