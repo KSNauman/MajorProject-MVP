@@ -159,3 +159,9 @@ PPT_*.md
 PROJECT_AND_PPT_EXPLAINED.md
 REPORT_CHANGES.md
 platform/activity-center/public/uploads/
+
+# ------------------------------------------
+# 8. Local tool and editing folders
+# ------------------------------------------
+.claude/
+.eduvision-edit/

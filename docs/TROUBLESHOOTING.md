@@ -36,6 +36,6 @@
 - **Logs Location:** 
   - API Logs: `platform/api/logs/api-info.log` and `api-error.log`
   - Replica Logs: `platform/student-story-studio/logs/api-info.log`
-- **Tail Logs:** Use the provided PowerShell script: `.\tail-logs.ps1`
+- **Tail Logs:** From the project root, run `Get-Content platform/api/logs/api-combined.log, platform/student-story-studio/logs/replica-combined.log -Wait -Tail 20`
 - **Diagnostics Script:** Run `node diagnostics.js` (if created) in the root or manually ping `http://localhost:4000/api/health` to verify components.
 - **Reporting a Defect:** Always capture the `X-Correlation-Id` string (found in UI popups or Network Headers) and provide the exact lines from the `logs/` file containing that ID.
