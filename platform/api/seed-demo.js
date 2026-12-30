@@ -9,6 +9,7 @@ const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
 const STORY_VIDEO = path.resolve(__dirname, '../../story_engine/output/rahims_story_1793201600.mp4');
+const SAMPLE_VIDEO = path.resolve(__dirname, '../../docs/assets/video/rahims-story.mp4');
 const STORY_TITLE = "Rahim's Family";
 const DAY = 24 * 60 * 60 * 1000;
 const daysAgo = (n) => new Date(Date.now() - n * DAY);
@@ -114,8 +115,10 @@ async function main() {
     if (!['localhost', '127.0.0.1'].includes(hostname)) {
         throw new Error(`Refusing to replace data on non-local database host: ${hostname}`);
     }
+    // Generated videos are not kept in git, so a fresh clone uses the copy from the project home page.
     if (!fs.existsSync(STORY_VIDEO)) {
-        throw new Error(`Sample story video not found: ${STORY_VIDEO}`);
+        fs.mkdirSync(path.dirname(STORY_VIDEO), { recursive: true });
+        fs.copyFileSync(SAMPLE_VIDEO, STORY_VIDEO);
     }
 
     const passwordHash = await bcrypt.hash('password123', 10);
