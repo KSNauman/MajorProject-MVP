@@ -247,6 +247,8 @@ node seed.js
 cd ../..
 ```
 
+To also load sample classes, students, parents, assignments, scores and stories, run `node seed-demo.js` in `platform/api` after `node seed.js`. It **replaces** all existing users and classroom data, and every staff and parent password is `password123`.
+
 ### Step 5: (Optional) Python AI Story Engine Setup
 If you plan to render new animated characters locally:
 ```bash
